@@ -1052,6 +1052,10 @@ body.tbp{background:#3b1370}
 .tp-sz{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14);border:2px solid transparent;display:flex;align-items:center;justify-content:center;padding:0}
 .tp-sz i{display:block;background:#fff;border-radius:50%}.tp-sz.on{border-color:#ffd400;background:rgba(255,212,0,.2)}
 .tp-ico{height:48px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;border:0;font-weight:900;font-size:15px}
+.tp-swap{margin-top:10px;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:10px 14px;font:900 15px "Trebuchet MS",Arial,sans-serif}
+.tp-swap[disabled]{opacity:.4}.tp-swap.sm{margin:0 0 0 auto;padding:6px 10px;font-size:13px;white-space:nowrap;background:#2c0e55;border-color:#2c0e55}
+.tp-wordbar{flex-wrap:wrap;align-items:center}
+.tb-feed li.swap{color:#12b5b0}
 .tp-gh{display:flex;justify-content:space-between;align-items:center;gap:8px}.tp-by{opacity:.8;font-weight:700}
 .tp-gin{display:flex;gap:8px;margin-top:10px}
 .tp-gin input{flex:1;min-width:0;font:700 20px "Trebuchet MS",Arial,sans-serif;padding:12px 14px;border-radius:12px;border:3px solid #ffd400;background:#fffdf6;color:#2c0e55}
@@ -4642,8 +4646,8 @@ const GAMES = {
   },
   tabu: {
     title: 'TABU ACU', meta: ['Zeichnen &amp; Raten', '2–30 Spieler', 'Jeder malt 2 Mal'], tag: 'Neu',
-    text: 'Einer malt auf dem Handy, alle anderen raten – der Fernseher zeigt die Zeichnung live. 100 Begriffe aus Sport, Natur, Essen, Kultur, Promis und Popkultur.',
-    info: ['Eine Person malt den Begriff auf dem Handy, alle sehen es auf dem Fernseher.', 'Die anderen tippen ihre Wörter am Handy – so oft sie wollen, bis es stimmt.', '60 Sekunden pro Bild. Schneller erraten gibt mehr Punkte (5–10). Wird nichts erraten, gibt es keine Punkte.', 'Jeder malt genau 2 Mal – mehr Spieler, mehr Runden.', 'Am Ende: Top 3, bester Rater und bester Zeichner. Mit „Jetzt auswerten“ kann der Fernseher das Spiel jederzeit beenden.'],
+    text: 'Einer malt auf dem Handy, alle anderen raten – der Fernseher zeigt die Zeichnung live. 100 Begriffe aus Sport, Natur, Tieren, Essen, Kultur und Popkultur.',
+    info: ['Eine Person malt den Begriff auf dem Handy, alle sehen es auf dem Fernseher.', 'Die anderen tippen ihre Wörter am Handy – so oft sie wollen, bis es stimmt.', '60 Sekunden pro Bild. Schneller erraten gibt mehr Punkte (5–10). Wird nichts erraten, gibt es keine Punkte.', 'Jeder malt genau 2 Mal – mehr Spieler, mehr Runden. Kann man ein Wort nicht zeichnen, gibt es ein neues Wort.', 'Am Ende: Top 3, bester Rater und bester Zeichner. Mit „Jetzt auswerten“ kann der Fernseher das Spiel jederzeit beenden.'],
   },
   bistro: {
     title: 'Bistro Memory', meta: ['Merkspiel', '4–32 Spieler', 'Zweierteams · K.-o.'], tag: 'Neu',
@@ -6653,19 +6657,18 @@ if (typeof TEST !== 'undefined' && TEST && TEST.role === 'host') {
 
 // ====================== TABU ACU: 100 Zeichenwörter ======================
 // Nur einzelne Wörter. Format: 'Wort|Alternative|Alternative' – die erste Schreibweise wird nur dem Maler gezeigt, alle zählen als richtig.
-const TB_CATS = { sport: 'Sport', natur: 'Natur', essen: 'Essen', kultur: 'Kultur', promis: 'Promis', pop: 'Popkultur' };
+const TB_CATS = { sport: 'Sport', natur: 'Natur', tiere: 'Tiere', essen: 'Essen', kultur: 'Kultur', pop: 'Popkultur' };
 const TB_WORDS_RAW = {
   sport: ['Fußball|Fussball', 'Tennis', 'Basketball', 'Boxen|Boxer|Boxkampf', 'Schwimmen|Schwimmer', 'Skifahren|Ski|Skifahrer', 'Golf', 'Radfahren|Fahrrad|Radfahrer|Rad',
     'Bogenschießen|Bogen|Bogenschütze', 'Angeln|Angler', 'Surfen|Surfer|Surfbrett', 'Eishockey', 'Reiten|Reiter', 'Kegeln|Bowling', 'Tischtennis', 'Trampolin|Trampoline', 'Skateboard|Skaten'],
-  natur: ['Sonnenblume', 'Kaktus', 'Regenbogen', 'Vulkan', 'Wasserfall', 'Pilz|Fliegenpilz', 'Schmetterling', 'Elefant|Elephant', 'Giraffe', 'Pinguin', 'Schnecke', 'Eule',
-    'Krokodil', 'Tannenbaum|Weihnachtsbaum|Tanne', 'Blitz|Gewitter', 'Palme|Palmen', 'Hai|Haifisch'],
+  natur: ['Sonnenblume', 'Kaktus', 'Regenbogen', 'Vulkan', 'Wasserfall', 'Pilz|Fliegenpilz', 'Tannenbaum|Weihnachtsbaum|Tanne', 'Blitz|Gewitter', 'Palme|Palmen',
+    'Mond|Halbmond', 'Wolke|Wolken', 'Berg|Gebirge', 'Schneeflocke', 'Insel', 'Tulpe', 'Tornado|Wirbelsturm', 'Stern|Sterne'],
+  tiere: ['Elefant|Elephant', 'Giraffe', 'Pinguin', 'Schnecke', 'Eule', 'Krokodil', 'Hai|Haifisch', 'Schmetterling', 'Katze|Kater', 'Hund', 'Spinne', 'Hase|Kaninchen',
+    'Schwein', 'Känguru|Kaenguru', 'Flamingo', 'Oktopus|Krake'],
   essen: ['Pizza', 'Hamburger|Burger|Cheeseburger', 'Spaghetti|Nudeln|Pasta', 'Eis|Eiscreme|Speiseeis', 'Banane', 'Ananas', 'Brezel|Breze|Brezn', 'Erdbeere', 'Spiegelei|Ei',
     'Brokkoli', 'Karotte|Möhre|Mohrrübe', 'Croissant|Hörnchen', 'Torte|Kuchen', 'Popcorn', 'Wassermelone|Melone', 'Hotdog|Hot Dog', 'Käse'],
   kultur: ['Eiffelturm', 'Pyramide|Pyramiden', 'Freiheitsstatue|Statue of Liberty', 'Kolosseum|Colosseum', 'Windmühle', 'Geige|Violine', 'Gitarre', 'Klavier|Piano', 'Trommel|Schlagzeug',
     'Theatermaske|Maske', 'Schloss', 'Fernsehturm', 'Mikrofon|Mikro', 'Maßkrug|Bierkrug|Masskrug|Krug', 'Saxofon|Saxophon', 'Kamera|Fotoapparat', 'Leuchtturm'],
-  promis: ['Einstein|Albert Einstein', 'Napoleon|Napoleon Bonaparte', 'Chaplin|Charlie Chaplin', 'Elvis|Elvis Presley', 'Merkel|Angela Merkel', 'Mozart|Wolfgang Amadeus Mozart',
-    'Kleopatra|Cleopatra', 'Beethoven|Ludwig van Beethoven', 'Trump|Donald Trump', 'Lagerfeld|Karl Lagerfeld', 'Gandhi', 'Monroe|Marilyn Monroe', 'Kahlo|Frida Kahlo',
-    'Picasso', 'Messi|Lionel Messi', 'Dalí|Dali|Salvador Dali'],
   pop: ['Batman', 'Spiderman|Spider-Man|Spider Man', 'Pikachu', 'Minion|Minions', 'Shrek', 'Godzilla', 'Yoda', 'Asterix', 'Pacman|Pac-Man', 'Mario|Super Mario',
     'Pinocchio', 'Dracula', 'Frankenstein', 'Zorro', 'Tarzan', 'Superman'],
 };
@@ -6674,7 +6677,8 @@ for (const [cat, list] of Object.entries(TB_WORDS_RAW)) for (const s of list) { 
 
 // ====================== TABU ACU: Zeichnen & Raten ======================
 // Fernseher = Spielleiter. Einer malt auf dem Handy, alle anderen raten auf dem Handy. Der Fernseher zeigt die Zeichnung live.
-const TB_LIMIT = 60000, TB_INTRO = 3600, TB_REVEAL = 9000, TB_PER = 2; // 60 s, jeder malt 2 Mal
+const TB_LIMIT = 60000, TB_INTRO = 5500, TB_REVEAL = 9000, TB_PER = 2; // 60 s, jeder malt 2 Mal
+const TB_SWAPS = 2; // so oft darf der Maler pro Runde ein neues Wort verlangen
 const TB_COLORS = ['#1a1a1a', '#e63946', '#ff8c1a', '#ffd400', '#2dc653', '#1d8cf8', '#8e44ad', '#8b5a2b', '#ffffff'];
 const TB_SIZES = [5, 11, 22];
 let TG = null;
@@ -6772,12 +6776,20 @@ function tbHostMsg(conn, m) {
   }
   const pid = conn._pid, p = pid && TG.players[pid], c = TG.cur;
   if (!p) return;
+  if (m.t === 'swap' && c && !c.ended && c.drawer === pid && (TG.phase === 'intro' || TG.phase === 'draw')) return tbSwap(pid);
   if (TG.phase === 'draw' && c && !c.ended) {
     if (m.t === 'seg' && c.drawer === pid) return tbSeg(c, m);
     if (m.t === 'undo' && c.drawer === pid) { c.strokes.pop(); return tbRedraw(); }
     if (m.t === 'clear' && c.drawer === pid) { c.strokes = []; return tbRedraw(); }
     if (m.t === 'guess' && c.drawer !== pid) return tbGuess(pid, m.txt);
   }
+}
+// ---------- Neues Wort (wenn man es nicht zeichnen kann) ----------
+function tbSwap(pid) {
+  const c = TG.cur; if (!c || c.swaps >= TB_SWAPS || Object.keys(c.solved).length) return;
+  if (!TG.deck.length) TG.deck = tbShuffle(TB_WORDS);
+  c.word = TG.deck.pop(); c.swaps++; c.strokes = []; c.feed.unshift({ pid, swap: true });
+  tbRedraw(); tbSync(pid); tbSoft(); TSND.pop();
 }
 // ---------- Zeichnung empfangen ----------
 function tbSeg(c, m) {
@@ -6855,7 +6867,7 @@ function tbNextRound() {
   if (!TG.deck.length) TG.deck = tbShuffle(TB_WORDS);
   const word = TG.deck.pop(); TG.roundNo++;
   const guessers = tbActive().map(p => p.pid).filter(x => x !== item.pid);
-  TG.cur = { drawer: item.pid, word, strokes: [], feed: [], solved: {}, guessers, lastGuess: {}, startAt: 0, endAt: 0, ended: false, res: null };
+  TG.cur = { drawer: item.pid, word, strokes: [], feed: [], solved: {}, guessers, lastGuess: {}, swaps: 0, startAt: 0, endAt: 0, ended: false, res: null };
   TG.phase = 'intro'; TG.autoAt = Date.now() + TB_INTRO; TG.armEnd = false;
   tbSyncAll(); tbRender(); TSND.go();
 }
@@ -6916,6 +6928,7 @@ function tbView(pid) {
   if (c && ['intro', 'draw', 'reveal'].includes(TG.phase)) {
     v.round = TG.roundNo; v.total = TG.total; v.drawer = TG.players[c.drawer].name; v.isDrawer = c.drawer === pid;
     if (v.isDrawer || TG.phase === 'reveal') v.word = c.word.w;
+    if (v.isDrawer) v.swaps = TB_SWAPS - c.swaps;
     if (TG.phase === 'draw') v.left = Math.max(0, c.endAt - Date.now());
     v.solved = c.solved[pid] ? c.solved[pid].pts : 0;
     if (TG.phase === 'reveal') v.res = { dpts: c.res.dpts, all: c.res.all, n: c.res.n, G: c.res.G, mine: v.isDrawer ? c.res.dpts : v.solved };
@@ -7003,6 +7016,7 @@ function tbFeedHTML() {
   const c = TG.cur; if (!c) return '';
   return c.feed.slice(0, 9).map(f => {
     const p = TG.players[f.pid]; if (!p) return '';
+    if (f.swap) return `<li class="swap">✎ <b>${esc(p.name)}</b> nimmt ein neues Wort</li>`;
     return f.ok ? `<li class="ok"><b>✓ ${esc(p.name)}</b> hat’s erraten! <em>+${f.pts}</em></li>`
       : `<li class="${f.near ? 'near' : ''}"><b>${esc(p.name)}</b> ${esc(f.txt)}${f.near ? ' 🔥' : ''}</li>`;
   }).join('') || '<li class="empty">Noch kein Tipp …</li>';
@@ -7055,6 +7069,7 @@ function tbClick(a, el) {
   else if (a === 'tpundo') { if (TP.strokes.length && !TP.live) { TP.strokes.pop(); tpRedraw(); send(TP.conn, { t: 'undo' }); } }
   else if (a === 'tpclear') { if (TP.strokes.length) { TP.strokes = []; tpRedraw(); send(TP.conn, { t: 'clear' }); } }
   else if (a === 'tpguess') tpSubmit();
+  else if (a === 'tpswap') { if (TP.view && TP.view.swaps) send(TP.conn, { t: 'swap' }); }
 }
 
 // ====================== HANDY ======================
@@ -7069,6 +7084,7 @@ function tpMsg(m) {
   if (m.t !== 'view') return;
   const prev = TP.view; TP.view = m;
   if (m.left != null) TP.endLocal = Date.now() + m.left; else TP.endLocal = 0;
+  if (prev && prev.word && m.word && prev.word !== m.word && m.round === prev.round) { TP.strokes = []; TP.live = null; tpRedraw(); }
   if (m.round !== TP.round) { TP.round = m.round || 0; TP.strokes = []; TP.mine = []; TP.live = null; }
   if (m.res && (!prev || !prev.res)) { try { navigator.vibrate && navigator.vibrate(m.res.mine > 0 ? [40, 40, 60] : [150]); } catch {} }
   tpRender();
@@ -7077,18 +7093,18 @@ function tpKey(v) { return v ? [v.phase, v.round, v.isDrawer ? 'D' : 'G', v.solv
 function tpRender() {
   document.body.className = 'tbp';
   const v = TP.view, key = tpKey(v);
-  if (key === TP.key && v && (v.phase === 'draw')) { tpTick(); return; }
+  if (key === TP.key && v && (v.phase === 'draw')) { tpTick(); tpWord(); return; }
   TP.key = key;
   if (TP.timer) { clearInterval(TP.timer); TP.timer = null; }
   const head = `<header class="tp-head"><div class="tp-logo"><b>TABU</b><i>ACU</i></div><span class="tp-sc">${v ? v.score : 0} Pkt</span></header>`;
   let h = '';
   if (!v || v.phase === 'lobby') h = `<div class="tp-card c"><h2>Du bist dabei${v ? ', ' + esc(v.me) : ''}!</h2><p>Gleich geht’s los – schau auf den Fernseher.</p></div>`;
   else if (v.phase === 'intro') {
-    h = v.isDrawer ? `<div class="tp-card c big"><small>Du malst gleich:</small><div class="tp-word">${esc(v.word)}</div><p>Mal es so, dass alle es schnell erkennen. Keine Buchstaben und Zahlen!</p></div>`
+    h = v.isDrawer ? `<div class="tp-card c big"><small>Du malst gleich:</small><div class="tp-word">${esc(v.word)}</div><button class="tp-swap" data-act="tpswap" ${v.swaps ? '' : 'disabled'}>↻ Kann ich nicht malen – anderes Wort (${v.swaps})</button><p>Mal es so, dass alle es schnell erkennen. Keine Buchstaben und Zahlen!</p></div>`
       : `<div class="tp-card c"><small>Runde ${v.round} von ${v.total}</small><h2>${esc(v.drawer)} malt!</h2><p>Gleich geht’s los – mach dich bereit zum Raten.</p></div>`;
   } else if (v.phase === 'draw') {
     const bar = `<div class="tp-timebar"><u id="tp-bar"></u><b id="tp-time"></b></div>`;
-    if (v.isDrawer) h = `${bar}<div class="tp-wordbar"><small>Dein Wort</small><b>${esc(v.word)}</b></div><div class="tp-cvbox"><canvas id="tp-cv" width="800" height="600"></canvas></div>
+    if (v.isDrawer) h = `${bar}<div class="tp-wordbar"><small>Dein Wort</small><b id="tp-wordtxt">${esc(v.word)}</b><button class="tp-swap sm" id="tp-swapbtn" data-act="tpswap" ${v.swaps ? '' : 'disabled'}>↻ Neues Wort (${v.swaps})</button></div><div class="tp-cvbox"><canvas id="tp-cv" width="800" height="600"></canvas></div>
       <div class="tp-tools"><div class="tp-colors">${TB_COLORS.map(c => `<button class="tp-col" data-act="tpcolor" data-c="${c}" style="background:${c}" aria-label="Farbe"></button>`).join('')}</div>
       <div class="tp-row"><div class="tp-sizes">${TB_SIZES.map(s => `<button class="tp-sz" data-act="tpsize" data-s="${s}" aria-label="Pinsel"><i style="width:${s + 4}px;height:${s + 4}px"></i></button>`).join('')}</div>
       <button class="tp-ico" data-act="tpundo">↶ Zurück</button><button class="tp-ico" data-act="tpclear">✕ Neu</button></div></div>`;
@@ -7112,6 +7128,11 @@ function tpRender() {
     if (v.isDrawer) tpBind();
     TP.timer = setInterval(tpTick, 250); tpTick();
   }
+}
+function tpWord() {
+  const v = TP.view; if (!v || !v.isDrawer) return;
+  const w = document.getElementById('tp-wordtxt'), b = document.getElementById('tp-swapbtn');
+  if (w) w.textContent = v.word; if (b) { b.textContent = `↻ Neues Wort (${v.swaps})`; b.disabled = !v.swaps; }
 }
 function tpTick() {
   const left = Math.max(0, TP.endLocal - Date.now()), t = document.getElementById('tp-time'), b = document.getElementById('tp-bar');
