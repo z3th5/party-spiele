@@ -713,8 +713,8 @@ body.bi .sound,body.bi .net,body.bip .sound{display:none}
 .bi-card.board h3{color:#9aa1ab;font:800 1.25em ui-monospace,"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
 .bi-card.board .bi-chip{background:#1b2027;border-color:#3a3f47;color:#fff}
 .bi-card.board .bi-rules{list-style:none;padding:0;font:700 1.5em/1.35 ui-monospace,"Courier New",monospace;color:#ffb627}
-.bi-card.board .bi-rules li{display:flex;gap:.5em;border:0;margin-bottom:.45em}
-.bi-card.board .bi-rules li::before{content:"▸";color:#ec0016;flex:none}
+.bi-card.board .bi-rules li{display:block;position:relative;padding-left:1.2em;border:0;margin-bottom:.45em}
+.bi-card.board .bi-rules li::before{content:"▸";color:#ec0016;position:absolute;left:0;top:0}
 .bi-card.board .bi-hint{color:#9aa1ab}.bi-card.board .bi-warn{color:#ff6b78}
 .bi-card.board .bi-btn{background:#1b2027;color:#e8eaee;border-color:#454b55}
 .bi-card.board .bi-btn.prim{background:#ec0016;border-color:#ec0016;color:#fff}
@@ -4375,11 +4375,10 @@ function sideHTML() {
     const done = H.phase === 'round' && r && r.subs[p.pid];
     const st = !p.online ? '<span class="st muted">OFFLINE</span>' : done ? `<span class="st ok">✓ ${fmtS(r.subs[p.pid].ms)}</span>` : H.phase === 'round' ? '<span class="st muted blink">…</span>' : '';
     return `<div class="tile ${p.online ? 'on' : 'off'} ${done ? 'done' : ''} ${hv.fresh.has(p.pid) ? 'new' : ''}">${avatar(p, 34)}<span class="nm">${esc(p.name)}</span><span>${st}<br><span class="pt">${fmtPts(p.total)}</span></span></div>`;
-  }).join('') || '<div class="hint">Noch niemand da. QR-Code scannen!</div>';
+  }).join('') || '<div class="hint">Noch niemand da.</div>';
   const lv = H.plan.map((li, i) => `<span class="${i < H.levelIdx || (i === H.levelIdx && H.phase !== 'lobby' && H.phase !== 'round') ? 'done' : ''} ${i === H.levelIdx && H.phase !== 'final' ? 'cur' : ''} ">${i + 1}</span>`).join('');
   return `${H.phase === 'lobby' ? '' : `
     <div class="pbox"><h3>Raum ${esc(H.code)}</h3>
-      ${H.phase === 'lobby' ? '' : `<div class="qrwrap small">${qrSVG(joinUrl(H.code))}</div><div class="url mt">Nachzügler: QR scannen</div>`}
       <div class="row mt" style="justify-content:center"><button class="btn dark" data-act="fs">⛶ Vollbild</button>${H.phase === 'round' || H.phase === 'reveal' ? `<button class="btn dark ${hv.armEnd ? 'arm' : ''}" data-act="end">${hv.armEnd ? 'Wirklich beenden?' : 'Spiel beenden'}</button>` : ''}</div>
     </div>`}
     <div class="pbox"><h3>Spieler (${H.order.length})</h3><div class="roster">${tiles}</div></div>
@@ -4524,10 +4523,7 @@ function lobbyHTML() {
   const local = location.protocol === 'file:' && !TEST;
   return `${local ? `<div class="warn">Diese Datei läuft nur lokal. Handys können erst beitreten, wenn sie online liegt.</div>` : ''}
     <div class="cols2">
-      <div class="pbox"><h3>Nachzügler? QR scannen</h3>
-        <div class="qrwrap mid">${qrSVG(url)}</div>
-        <div class="code">${esc(H.code)}</div>
-        <div class="url">${esc(url)}</div>
+      <div class="pbox"><h3>Raum ${esc(H.code)}</h3>
         <div class="row mt" style="justify-content:center"><button class="btn dark" data-act="copy">Link kopieren</button><button class="btn dark" data-act="fs">⛶ Vollbild</button><button class="btn dark" data-act="home">◀ Spielauswahl</button></div>
       </div>
       <div class="pbox"><h3>Im Block (${H.order.length})</h3><p class="hint mb0">Alle Eingeloggten sind automatisch dabei und wählen jetzt auf dem Handy ihren Kämpfer.</p>
@@ -5344,9 +5340,8 @@ function phHostKind(q) { return q.kind === 'which' ? 'Zitat zuordnen' : phPrompt
 function phLobbyHTML() {
   const url = joinUrl(SES.code);
   return `<div class="menu-card"><h2>Der Stammtisch ist eröffnet</h2><p class="mc-sub">Alle Eingeloggten sitzen schon am Tisch</p><div class="rule"></div>
-    <div class="lobby-grid"><div class="qr-paper">${qrSVG(url)}</div>
-      <div><p class="code-pub">Nachzügler: ${esc(SES.code)}</p><p class="url-pub">${esc(url)}</p>
-      <ol class="pub-rules"><li>Oben steht die Frage oder das Zitat, darunter vier Antworten.</li><li>Mal wird die Person gesucht, mal fehlt ein Wort, mal muss ein Zitat zugeordnet werden.</li><li>Getippt wird auf dem Handy – jede richtige Antwort gibt einen Punkt.</li></ol>
+    <div class="lobby-grid" style="grid-template-columns:1fr">
+      <div><ol class="pub-rules"><li>Oben steht die Frage oder das Zitat, darunter vier Antworten.</li><li>Mal wird die Person gesucht, mal fehlt ein Wort, mal muss ein Zitat zugeordnet werden.</li><li>Getippt wird auf dem Handy – jede richtige Antwort gibt einen Punkt.</li></ol>
       <p class="hint-pub">${PHG.qs.length} Runden${phHesse() ? '' : ' – Zitat 15 (Hesse) fehlt noch und wird übersprungen'}.</p></div></div>
     <div class="pub-btns"><button class="brass" data-act="phask" ${PHG.order.length ? '' : 'disabled'}>Erste Runde ausschenken</button><button class="brass ghost" data-act="phhome">◀ Spielauswahl</button></div>
     <div class="rule"></div>
