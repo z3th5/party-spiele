@@ -346,7 +346,14 @@ body.pub .sound,body.pub .net{display:none}
 .map .land{fill:#2a2400}
 .map .edge{fill:#6e5d00}
 .map .route{fill:none;stroke:var(--y);stroke-width:7;stroke-linecap:square;stroke-linejoin:miter}
-.map .route.best{stroke:var(--grn)}
+.map .route.best{stroke:var(--grn);stroke-width:9}
+.map .route.glow{stroke:#05350c;stroke-width:19}
+.map.eu .route.best{stroke-width:12}.map.eu .route.glow{stroke-width:24}
+.map .route.pl{stroke-width:5}.map.eu .route.pl{stroke-width:7}
+.map .route.all{stroke-width:4;opacity:.55}
+.map .pn text{font-family:var(--px);font-size:12px;fill:#000;text-anchor:middle;pointer-events:none}
+.map .pn circle{stroke:#000;stroke-width:3}
+.map.eu .pn text{font-size:16px}
 .map .route.mine{stroke:var(--y)}
 .map .route.ghost{stroke:var(--y);opacity:.35}
 .map .route.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s steps(22) forwards}
@@ -453,10 +460,20 @@ body.pub .sound,body.pub .net{display:none}
 .tbl{width:100%;border-collapse:collapse;font-size:22px}
 .tbl th{font-family:var(--px);font-size:9px;text-align:left;color:#000;background:var(--y);padding:7px 6px;text-transform:uppercase}
 .tbl td{padding:6px;border-bottom:2px solid #222;vertical-align:middle}
-.tbl tr.sel td{background:#2a2400}
 .tbl tr[data-act]{cursor:pointer}
 .tbl .r{text-align:right;white-space:nowrap}
 .tbl .nmc{display:flex;align-items:center;gap:8px}
+.sw{display:inline-block;flex:none;width:12px;height:26px;background:var(--c,#888)}
+.tbl tr.sel td{background:#2a2a2a}
+.tbl tr.sel td:first-child{box-shadow:inset 8px 0 0 var(--c)}
+.tbl tr.bestrow td{color:var(--grn);border-bottom:3px solid #333}
+.rcard{border-left:10px solid var(--c,#888);background:#111;padding:8px 12px 6px;margin-top:10px}
+.rcard h4{margin:0 0 4px;font-family:var(--px);font-size:11px;line-height:1.5;display:flex;align-items:center;gap:8px;color:var(--c)}
+.rcard.best h4{color:var(--grn)}
+.rcard .seq{margin:0}
+.rt-d{border-bottom:3px solid var(--red);color:#fff}
+.legend .lg-best{height:10px;background:var(--grn)}
+.legend .btn.sm{font-size:14px;padding:6px 10px;margin-left:auto}
 .score{font-family:var(--px);font-size:clamp(30px,8vw,56px);color:var(--y);text-align:center;text-shadow:5px 5px 0 var(--y3);margin:6px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:22px}
 .stats b{display:block;font-family:var(--px);font-size:12px;color:var(--y);margin-top:2px}
@@ -3712,9 +3729,17 @@ const intlAt = i => { const L = specAt(i); return !!L && L.region === 'eu' && (i
 const LASTCALL_MS = 30000;
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const cityName = id => CITY[id].name;
-function routeText(order) {
+const PCOL = ['#ffd400', '#38b6ff', '#ff4fd8', '#ff8c00', '#ff3b30', '#b48cff', '#ffffff', '#c8a46e'];
+const pcol = pid => PCOL[Math.max(0, H.order.indexOf(pid)) % PCOL.length];
+// Routentext; mit bestOrder werden Abschnitte markiert, die von der besten Route abweichen
+function routeText(order, bestOrder) {
+  const edges = new Set();
+  if (bestOrder) { let b = BASE_ID; for (const id of bestOrder) { edges.add([b, id].sort().join('|')); b = id; } }
   let prev = BASE_ID, out = 'Aachen';
-  for (const id of order) { out += ` <span class="kmseg">${Math.round(km(CITY[prev], CITY[id]))} km</span>→ ${esc(cityName(id))}`; prev = id; }
+  for (const id of order) {
+    const diff = bestOrder && !edges.has([prev, id].sort().join('|'));
+    out += ` <span class="kmseg">${Math.round(km(CITY[prev], CITY[id]))} km</span>→ <span class="${diff ? 'rt-d' : ''}">${esc(cityName(id))}</span>`; prev = id;
+  }
   return out;
 }
 const cityInfo = (id, region) => CITY[id].clubs.join(' · ') + (region === 'eu' ? ' · ' + COUNTRIES[CITY[id].country] : '');
@@ -4058,10 +4083,17 @@ function mapSVG({ region = 'de', ids, routes = [] }) {
   const X = id => projX(region, CITY[id].lon), Y = id => projY(region, CITY[id].lat);
   let s = `<svg class="map ${region}" viewBox="${(-pad).toFixed(0)} ${(-pad).toFixed(0)} ${(M.W + 2 * pad).toFixed(0)} ${(M.H + 2 * pad).toFixed(0)}" role="img" aria-label="${region === 'eu' ? 'Europakarte' : 'Deutschlandkarte'}">`;
   s += `<path class="land" d="${M.land}"/><path class="edge" d="${M.edge}"/>`;
-  let segs = '';
+  let segs = '', nums = '';
   for (const r of routes) {
     const seq = [BASE_ID, ...r.order];
-    if (seq.length > 1) s += `<polyline class="route ${r.cls || ''}" points="${seq.map(id => X(id).toFixed(1) + ',' + Y(id).toFixed(1)).join(' ')}"/>`;
+    const pts = seq.map(id => X(id).toFixed(1) + ',' + Y(id).toFixed(1)).join(' ');
+    if (seq.length > 1) {
+      if ((r.cls || '').includes('best')) s += `<polyline class="route glow ${(r.cls || '').includes('draw') ? 'draw' : ''}" points="${pts}"/>`;
+      s += `<polyline class="route ${r.cls || ''}" ${r.color ? `style="stroke:${r.color}"` : ''} points="${pts}"/>`;
+    }
+    if (r.nums) r.order.forEach((id, i) => {
+      nums += `<g class="pn"><circle cx="${X(id).toFixed(1)}" cy="${Y(id).toFixed(1)}" r="${(12 * u).toFixed(1)}" fill="${r.color || '#ffd400'}"/><text x="${X(id).toFixed(1)}" y="${(Y(id) + 5 * u).toFixed(1)}">${i + 1}</text></g>`;
+    });
     if (r.km) for (let i = 1; i < seq.length; i++) {
       const a = seq[i - 1], b = seq[i], mx = (X(a) + X(b)) / 2, my = (Y(a) + Y(b)) / 2;
       const d = Math.round(km(CITY[a], CITY[b]));
@@ -4089,7 +4121,7 @@ function mapSVG({ region = 'de', ids, routes = [] }) {
   const bx = X(BASE_ID), by = Y(BASE_ID);
   s += `<g class="base"><rect x="${(bx - 13 * u).toFixed(1)}" y="${(by - 13 * u).toFixed(1)}" width="${(26 * u).toFixed(1)}" height="${(26 * u).toFixed(1)}"/><rect class="core" x="${(bx - 5 * u).toFixed(1)}" y="${(by - 5 * u).toFixed(1)}" width="${(10 * u).toFixed(1)}" height="${(10 * u).toFixed(1)}"/></g>`;
   for (const id of ids) s += `<rect class="dot" x="${(X(id) - 8 * u).toFixed(1)}" y="${(Y(id) - 8 * u).toFixed(1)}" width="${(16 * u).toFixed(1)}" height="${(16 * u).toFixed(1)}"/>`;
-  return s + labels + segs + '</svg>';
+  return s + nums + labels + segs + '</svg>';
 }
 
 // Pixel-Avatar aus dem Namen
@@ -4275,7 +4307,7 @@ function resultMsg(pid) {
   return {
     t: 'result', id: r.id, level: r.level, label: r.label, region: r.region, total: r.total, last: r.level >= r.total, nextIntl: intlAt(r.level), cityIds: r.cityIds, best: r.best, bestOrder: r.bestOrder,
     mine: s ? { order: s.order, len: s.len, pts: s.pts, ms: s.ms, combo: s.combo || 0, bonus: s.bonus || 0 } : null,
-    rank: s ? r.ranking.indexOf(pid) + 1 : null, of: r.ranking.length,
+    col: pcol(pid), rank: s ? r.ranking.indexOf(pid) + 1 : null, of: r.ranking.length,
     total: p.total, totalRank: rk.findIndex(x => x.pid === pid) + 1, players: rk.length, podium: top3(),
   };
 }
@@ -4555,23 +4587,27 @@ function revealHTML() {
   const winner = r.ranking[0] ? H.players[r.ranking[0]] : null;
   const sel = hv.sel && r.subs[hv.sel] ? hv.sel : null;
   const routes = [{ order: r.bestOrder, cls: 'best draw', km: true }];
-  if (sel) routes.push({ order: r.subs[sel].order, cls: 'mine ants' });
+  if (hv.all) for (const pid of r.ranking) if (pid !== sel) routes.push({ order: r.subs[pid].order, cls: 'all', color: pcol(pid) });
+  if (sel) routes.push({ order: r.subs[sel].order, cls: 'pl ants', color: pcol(sel), nums: true });
   const rows = r.ranking.map((pid, i) => {
     const s = r.subs[pid], p = H.players[pid];
-    return `<tr data-act="sel" data-id="${esc(pid)}" class="${pid === sel ? 'sel' : ''}"><td>${i + 1}</td><td><span class="nmc">${avatar(p, 26)}${esc(p.name)}</span></td><td class="r">${fmtKm(s.len)}</td><td class="r">${s.pts === 1000 ? '<span class="ok">PERFEKT</span>' : fmtPct(s.len / r.best - 1)}</td><td class="r">${fmtPts(s.pts)}${s.bonus ? `<br><span class="ok">+${s.bonus} COMBO</span>` : ''}</td><td class="r">${fmtS(s.ms)}</td></tr>`;
+    return `<tr data-act="sel" data-id="${esc(pid)}" class="${pid === sel ? 'sel' : ''}" style="--c:${pcol(pid)}"><td>${i + 1}</td><td><span class="nmc"><span class="sw"></span>${avatar(p, 26)}${esc(p.name)}</span></td><td class="r">${fmtKm(s.len)}</td><td class="r">${s.pts === 1000 ? '<span class="ok">PERFEKT</span>' : fmtPct(s.len / r.best - 1)}</td><td class="r">${fmtPts(s.pts)}${s.bonus ? `<br><span class="ok">+${s.bonus} COMBO</span>` : ''}</td><td class="r">${fmtS(s.ms)}</td></tr>`;
   }).join('');
+  const bestRow = `<tr class="bestrow" style="--c:var(--grn)"><td>★</td><td><span class="nmc"><span class="sw"></span>Beste Route</span></td><td class="r">${fmtKm(r.best)}</td><td class="r">–</td><td class="r"></td><td class="r"></td></tr>`;
   const missing = players().filter(p => !r.subs[p.pid]).map(p => esc(p.name)).join(', ');
   const last = r.level >= r.total;
+  const sp = sel ? H.players[sel] : null;
   return `<div class="banner">${winner ? `ROUND ${r.level} · ${esc(winner.name.toUpperCase())} WINS!` : `ROUND ${r.level}: KEINER HAT ABGEGEBEN`}</div>
     <div class="cols2">
       <div><div class="mapbox">${mapSVG({ region: r.region, ids: r.cityIds, routes })}</div>
-        <div class="legend"><span><b style="background:var(--grn)"></b>Beste Route ${fmtKm(r.best)}</span>${sel ? `<span><b style="background:var(--y)"></b>${esc(H.players[sel].name)}</span>` : ''}</div>
-        <p class="seq">Beste Route: ${routeText(r.bestOrder)}</p>${sel ? `<p class="seq">${esc(H.players[sel].name)}: ${routeText(r.subs[sel].order)}</p>` : ''}</div>
+        <div class="legend"><span><b class="lg-best"></b>Beste Route ${fmtKm(r.best)}</span>${sp ? `<span><b style="background:${pcol(sel)}"></b>${esc(sp.name)} ${fmtKm(r.subs[sel].len)}</span>` : ''}${r.ranking.length > 1 ? `<button class="btn dark sm" data-act="all">${hv.all ? 'Nur eine Tour' : 'Alle Touren'}</button>` : ''}</div>
+        <div class="rcard best" style="--c:var(--grn)"><h4>★ Beste Route · ${fmtKm(r.best)}</h4><p class="seq">${routeText(r.bestOrder)}</p></div>
+        ${sp ? `<div class="rcard" style="--c:${pcol(sel)}"><h4>${avatar(sp, 24)}${esc(sp.name)} · ${fmtKm(r.subs[sel].len)} · ${r.subs[sel].pts === 1000 ? 'PERFEKT' : fmtPct(r.subs[sel].len / r.best - 1) + ' Umweg'}</h4><p class="seq">${routeText(r.subs[sel].order, r.bestOrder)}</p>${r.subs[sel].pts === 1000 ? '' : '<p class="hint mb0">Rot unterstrichen: Stationen, die von der besten Route abweichen.</p>'}</div>` : ''}</div>
       <div>
         <div class="pbox"><h3>Wertung Round ${r.level}</h3>
-          <table class="tbl"><tr><th>#</th><th>Name</th><th class="r">Tour</th><th class="r">Umweg</th><th class="r">Pkt</th><th class="r">Zeit</th></tr>${rows || '<tr><td colspan="6">–</td></tr>'}</table>
+          <table class="tbl"><tr><th>#</th><th>Name</th><th class="r">Tour</th><th class="r">Umweg</th><th class="r">Pkt</th><th class="r">Zeit</th></tr>${rows ? bestRow + rows : '<tr><td colspan="6">–</td></tr>'}</table>
           ${missing ? `<p class="hint">Nicht abgegeben: ${missing} (0 Punkte)</p>` : ''}
-          <p class="hint">Zeile antippen = Tour auf der Karte zeigen.</p></div>
+          <p class="hint">Zeile antippen = Tour auf der Karte zeigen. Jeder Spieler hat seine eigene Farbe.</p></div>
         <div class="pbox"><h3>Gesamt – Top 3</h3>${podiumHTML(top3())}</div>
         <button class="btn wide pulse" data-act="next">${last ? '▶ Zur Siegerehrung' : intlAt(r.level) ? `▶ Aachen International – Round ${r.level + 1}` : `▶ Round ${r.level + 1} – Fight!`}</button>
       </div>
@@ -4818,7 +4854,8 @@ const updateRoundUI = () => renderRows();
 function resultPlayerHTML() {
   const m = P.result;
   const routes = [{ order: m.bestOrder, cls: 'best', km: true }];
-  if (m.mine) routes.push({ order: m.mine.order, cls: 'mine ants' });
+  const col = m.col || '#ffd400';
+  if (m.mine) routes.push({ order: m.mine.order, cls: 'pl ants', color: col, nums: true });
   const mine = m.mine;
   return `<div class="pbox"><h3>Round ${m.level} – Auswertung</h3>
       ${mine ? `<div class="score">+${fmtPts(mine.pts + (mine.bonus || 0))}</div>${mine.combo ? `<p class="center ok big">${mine.combo}× COMBO · +${mine.bonus}</p>` : ''}
@@ -4828,8 +4865,9 @@ function resultPlayerHTML() {
       : `<div class="score bad">0</div><p class="center">Nicht abgegeben. Gesamt: ${fmtPts(m.total)} Punkte, Platz ${m.totalRank}.</p>`}
     </div>
     <div class="mapbox">${mapSVG({ region: m.region, ids: m.cityIds, routes })}</div>
-    <div class="legend"><span><b style="background:var(--grn)"></b>Beste Route</span>${mine ? '<span><b style="background:var(--y)"></b>Deine Route</span>' : ''}</div>
-    <p class="seq">Beste Route: ${routeText(m.bestOrder)}</p>${m.mine ? `<p class="seq">Deine Route: ${routeText(m.mine.order)}</p>` : ''}
+    <div class="legend"><span><b class="lg-best"></b>Beste Route ${fmtKm(m.best)}</span>${mine ? `<span><b style="background:${col}"></b>Deine Route ${fmtKm(mine.len)}</span>` : ''}</div>
+    <div class="rcard best" style="--c:var(--grn)"><h4>★ Beste Route · ${fmtKm(m.best)}</h4><p class="seq">${routeText(m.bestOrder)}</p></div>
+    ${mine ? `<div class="rcard" style="--c:${col}"><h4>Deine Route · ${fmtKm(mine.len)}</h4><p class="seq">${routeText(mine.order, m.bestOrder)}</p>${mine.pts === 1000 ? '' : '<p class="hint mb0">Rot unterstrichen: weicht von der besten Route ab.</p>'}</div>` : ''}
     <div class="pbox mt"><h3>Gesamt – Top 3</h3>${podiumHTML(m.podium)}</div>
     ${chatPanelHTML(true)}
     <p class="center blink">${m.last ? 'GLEICH KOMMT DIE SIEGEREHRUNG …' : m.nextIntl ? 'NÄCHSTE: AACHEN INTERNATIONAL!' : `NÄCHSTE: ROUND ${m.level + 1}`}</p>`;
@@ -4921,6 +4959,7 @@ document.addEventListener('click', e => {
   else if (a === 'close') closeRound();
   else if (a === 'next') nextLevel();
   else if (a === 'sel') { hv.sel = el.dataset.id; renderHost(); }
+  else if (a === 'all') { hv.all = !hv.all; renderHost(); }
   else if (a === 'end') {
     if (!hv.armEnd) { hv.armEnd = true; renderSide(); setTimeout(() => { hv.armEnd = false; renderSide(); }, 4000); }
     else { hv.armEnd = false; finishGame(); }
