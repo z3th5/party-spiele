@@ -167,6 +167,7 @@ body.pub .sound,body.pub .net{display:none}
 .brass{background:linear-gradient(#e7bd63,#a8772b);color:#2a1508;border:1px solid #6e4a17;border-radius:4px;padding:12px 22px;font:700 18px Georgia,serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 0 #5c3b12;cursor:pointer}
 .brass:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 0 #5c3b12}
 .brass[disabled]{filter:grayscale(.6) brightness(.8);cursor:not-allowed}
+.brass.arm{background:#a3281c!important;color:#fff!important;border-color:#ff6b6b!important}
 .brass.ghost{background:rgba(26,15,8,.55);color:#f3e6cc;border-color:#c9a43a;box-shadow:none}
 .coasters{display:flex;flex-direction:column;gap:22px;align-items:center;padding-top:10px}
 .coaster{width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#e9dcc0;color:#1f5f50;box-shadow:inset 0 0 0 7px #e9dcc0,inset 0 0 0 10px #1f5f50,inset 0 0 0 13px #e9dcc0,inset 0 0 0 14px #1f5f50,0 8px 16px rgba(0,0,0,.55);font:700 17px/1.15 Georgia,serif;font-variant:small-caps;letter-spacing:1px}
@@ -573,7 +574,15 @@ body.bi .sound,body.bi .net,body.bip .sound{display:none}
 .serve .bi-arm{animation:biarm .7s ease-out}
 @keyframes biarm{0%{transform:rotate(0)}40%{transform:rotate(-70deg)}100%{transform:rotate(0)}}
 /* Artikel auf dem Tresen */
-.bi-item-pos{position:absolute;pointer-events:none;z-index:3;transform:translate(-50%,calc(-100% + 3.2em))}
+.bi-item-pos{position:absolute;pointer-events:none;z-index:3;width:0;height:0}
+/* Fließband über die Theke */
+.bi-belt-it{position:absolute;left:0;top:0;width:0;height:0;animation:bibelt var(--life,4s) linear both}
+.bi-belt-in{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% + 3.2em)) scale(.68);transform-origin:50% 100%}
+.paused .bi-belt-it{animation-play-state:paused}
+@keyframes bibelt{0%{transform:translate(20em,5.8em);opacity:0}9%{opacity:1}88%{opacity:1}100%{transform:translate(-6em,-1.7em);opacity:0}}
+.rush .bi-land{animation-duration:8s}
+.rush .bi-rattle{animation:birattle2 .22s steps(2) infinite}
+.rush .bi-pax-b{animation-duration:1.2s}
 .bi-plate{position:relative;display:flex;flex-direction:column;align-items:center;animation:biplace .45s cubic-bezier(.2,1.4,.4,1)}
 .bi-ware{position:relative;z-index:2;margin-bottom:-4em}
 .bi-ware .bi-ico{width:13em;height:13em;display:block;filter:drop-shadow(0 .6em .2em rgba(0,0,0,.28))}
@@ -628,6 +637,21 @@ body.bi .sound,body.bi .net,body.bip .sound{display:none}
 .bi-st.done{color:#fff;background:#1f8a35;box-shadow:0 0 0 .08em #fff;padding:.05em .5em;border-radius:.4em;font-size:2em}
 .bi-count{position:absolute;left:50%;top:24%;transform:translate(-50%,0);display:none;flex-direction:column;align-items:center;z-index:6;pointer-events:none}
 .bi-count.on{display:flex}
+.bi-count.hot b{background:#ff2a00;animation-duration:.4s}
+/* Live-Wettlauf */
+.bi-race{position:absolute;left:33%;right:3%;bottom:2.8%;z-index:6;display:none;flex-direction:column;gap:.5em;pointer-events:none}
+.bi-race.on{display:flex}
+.bi-race-time{height:.9em;border-radius:1em;background:rgba(0,0,0,.55);overflow:hidden;border:.12em solid rgba(255,255,255,.75)}
+.bi-race-time i{display:block;height:100%;width:100%;background:#ffd400;transition:width 1s linear}
+.bi-race-lane{display:flex;align-items:center;gap:.8em;background:rgba(13,16,20,.86);border-radius:.8em;padding:.4em .9em;color:#fff;border:.18em solid transparent;transition:border-color .2s,box-shadow .2s}
+.bi-race-lane .rn{width:10em;font-weight:900;font-size:1.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi-race-lane.s0 .rn{color:#ff8a94}.bi-race-lane.s1 .rn{color:#8fb2ff}
+.bi-race-lane .rt{position:relative;flex:1;height:1.7em;background:#2a2f37;border-radius:.4em;overflow:hidden}
+.bi-race-lane .rt i{display:block;height:100%;width:0;transition:width .3s ease-out;border-radius:.4em}
+.bi-race-lane.s0 .rt i{background:#ec0016}.bi-race-lane.s1 .rt i{background:#2f6df0}
+.bi-race-lane .rc{width:5.4em;text-align:right;font-weight:900;font-size:1.9em;white-space:nowrap}
+.bi-race-lane.lead{border-color:#ffd400;box-shadow:0 0 1.3em rgba(255,212,0,.55)}
+.bi-race-lane.done{border-color:#2e9b3c}.bi-race-lane.done .rc{color:#5ee27a}
 .bi-count b{width:3.6em;height:3.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ec0016;color:#fff;font-size:4.5em;font-weight:900;border:.12em solid #fff;box-shadow:0 .2em .6em rgba(0,0,0,.45);animation:bipulse 1s ease-in-out infinite}
 .bi-count span{margin-top:.5em;background:#fff;padding:.2em .8em;border-radius:.5em;font-weight:800;font-size:2em}
 @keyframes bipulse{50%{transform:scale(1.08)}}
@@ -705,15 +729,23 @@ body.bi .sound,body.bi .net,body.bip .sound{display:none}
 .bi-next{font-size:2.2em!important;margin-top:.6em!important}
 .bi-big{font-size:4em!important;font-weight:900;margin:.1em 0!important}
 /* Auflösung */
-.bi-card.reveal{max-width:92%;width:fit-content;padding:.9em 1.4em;max-height:96%}
+.bi-card.reveal{max-width:92%;width:fit-content;padding:.9em 1.4em;max-height:96%;--sz:min(6.6em,calc(54em / var(--n,6)))}
+.bi-card.reveal .bi-rrow:not(.top) .bi-slot{animation:bislot .34s both;animation-delay:calc(.45s + var(--i) * .17s)}
+.bi-card.reveal .bi-rrow:not(.top) .bi-slot.miss{animation:bislot .34s both,bimiss .45s ease-in-out both;animation-delay:calc(.45s + var(--i) * .17s),calc(.7s + var(--i) * .17s)}
+.bi-card.reveal .bi-rpt,.bi-card.reveal .bi-stand{animation:bipop .4s both;animation-delay:calc(.6s + var(--n,6) * .17s)}
+@keyframes bislot{from{opacity:0;transform:scale(.2) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes bimiss{0%,100%{transform:translateX(0)}20%{transform:translateX(-.5em)}40%{transform:translateX(.5em)}60%{transform:translateX(-.35em)}80%{transform:translateX(.3em)}}
 .bi-rrow{display:flex;align-items:center;gap:.4em;margin:.4em 0}
 .bi-rrow.top{margin-bottom:.7em}
 .bi-rl{width:8em;flex:none;font-weight:900;font-size:1.8em;line-height:1.05;margin-right:.2em}
 .bi-rl.s0{color:#d0001a}.bi-rl.s1{color:#1455c0}
 .bi-rpt{width:3.6em;flex:none;text-align:right;white-space:nowrap;font-weight:900;font-size:3.4em;line-height:1}
-.bi-rpt i{display:inline-block;font-style:normal;font-size:.4em;background:#ffd400;color:#1f2329;border-radius:.3em;padding:0 .4em;margin-left:.3em;vertical-align:middle}
+.bi-rpt{display:flex;flex-direction:column;align-items:flex-end}
+.bi-bn{display:flex;gap:.3em;margin-top:.15em}
+.bi-rpt i{display:inline-block;font-style:normal;font-size:.3em;background:#ffd400;color:#1f2329;border-radius:.3em;padding:0 .4em;white-space:nowrap}
+.bi-rpt i.bz{background:#2e9b3c;color:#fff}
 .bi-rpt.s0{color:#ec0016}.bi-rpt.s1{color:#1455c0}
-.bi-slot{position:relative;flex:none;width:6.6em;height:6.6em;border-radius:.6em;background:#f0f1f3;display:flex;align-items:center;justify-content:center}
+.bi-slot{position:relative;flex:none;width:var(--sz,6.6em);height:var(--sz,6.6em);border-radius:.6em;background:#f0f1f3;display:flex;align-items:center;justify-content:center}
 .bi-slot.ans{background:#fff;border:.18em solid #d5d8dd}
 .bi-slot.ans .bi-ico{width:80%;height:80%}
 .bi-slot small{position:absolute;left:.2em;top:-.1em;font-size:1.5em;font-weight:900;color:#6b717b}
@@ -875,6 +907,160 @@ body.bip{background:#eceef1;color:#1f2329}
 .bp-pts small{font-size:18px;color:#6b717b}
 .bp-card.res.up{border-top:6px solid #2e7d32}
 .bp-card.res.down{border-top:6px solid #d0001a}
+/* ====================== TABU ACU ====================== */
+body.tbg,body.tbp{background:#3b1370;color:#fff;font:16px/1.35 "Trebuchet MS","Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+body.tbg::before,body.tbg::after,body.tbp::before,body.tbp::after{display:none}
+body.tbg .sound,body.tbg .net,body.tbp .sound,body.tbp .net:not(.bad){display:none}
+body.tbp .net.bad{display:block;font-family:inherit;font-size:12px;border-radius:4px}
+body.tbg{background:radial-gradient(120% 90% at 50% 0%,#5a1f9a,#2c0e55 70%);overflow:hidden;height:100vh}
+body.tbp{background:#3b1370}
+.tb-blocks{display:flex;position:fixed;left:0;right:0;top:0;height:14px;z-index:5;pointer-events:none}
+.tb-blocks i{flex:1}
+.tb-blocks i:nth-child(1){background:#e63946}.tb-blocks i:nth-child(2){background:#e6197e}.tb-blocks i:nth-child(3){background:#1d6fe0}
+.tb-blocks i:nth-child(4){background:#ff8c1a}.tb-blocks i:nth-child(5){background:#2dc653}.tb-blocks i:nth-child(6){background:#12b5b0}
+.tb-logo{display:inline-flex;align-items:center;gap:.18em;font-family:Impact,"Arial Black","Haettenschweiler",sans-serif;line-height:1;transform:rotate(-3deg);font-size:clamp(46px,7vw,110px);letter-spacing:.02em}
+.tb-logo b{color:#ffd400;text-shadow:.045em .045em 0 #ff7a1a,.09em .09em 0 #b33a00;font-weight:400}
+.tb-logo i{font-style:normal;background:#e6197e;color:#fff;padding:.04em .2em .02em;border-radius:.12em;transform:skewX(-8deg);box-shadow:.06em .06em 0 #6d0b3b;font-size:.62em}
+.tb-main{position:relative;height:100vh;padding:34px 3vw 18px;display:flex;flex-direction:column}
+.tb-btn{font:900 clamp(16px,1.5vw,24px) Impact,"Arial Black",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:0;border-radius:12px;padding:.7em 1.3em;cursor:pointer;color:#2c0e55;background:#ffd400;box-shadow:0 5px 0 #b38f00;transition:transform .08s}
+.tb-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b38f00}
+.tb-btn.go{background:#2dc653;color:#06310f;box-shadow:0 5px 0 #17802f}
+.tb-btn.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35);font-size:clamp(13px,1.1vw,18px)}
+.tb-btn.sm{padding:.45em .9em;font-size:14px}
+.tb-btn.arm{background:#e63946!important;color:#fff!important}
+.tb-btn[disabled]{opacity:.45;cursor:not-allowed}
+.tb-btn.pulse{animation:tbpulse 1s ease-in-out infinite}
+@keyframes tbpulse{50%{transform:scale(1.04)}}
+.tb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tb-row.c{justify-content:center}
+.tb-card{background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px}
+.tb-card h3{margin:0 0 8px;font:400 22px Impact,"Arial Black",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd400}
+.tb-dim{opacity:.7}
+.tb-chip{display:inline-block;background:#12b5b0;color:#03302e;font:900 clamp(14px,1.3vw,22px) Impact,"Arial Black",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.25em .8em;border-radius:99px;box-shadow:0 3px 0 #0a7471}
+.tb-clue{display:inline-flex;gap:1.1em;flex-wrap:wrap;justify-content:center;margin:.4em 0}
+.tb-w{display:inline-flex;gap:.28em}
+.tb-w i{display:inline-block;width:.9em;height:.14em;background:#ffd400;border-radius:2px;margin-top:1em}
+.tb-clue{font-size:clamp(22px,2.4vw,40px)}.tb-clue.sm{font-size:clamp(16px,1.6vw,26px)}
+/* Lobby */
+.tb-lobby{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:3vw;align-items:center}
+.tb-l-left{display:flex;flex-direction:column;gap:2vh}
+.tb-rules{list-style:none;margin:0;padding:0;font-size:clamp(17px,1.7vw,28px);line-height:1.3}
+.tb-rules li{position:relative;padding:.35em 0 .35em 1.7em}
+.tb-rules li::before{content:"";position:absolute;left:0;top:.7em;width:.9em;height:.9em;border-radius:.2em;background:#ff8c1a;transform:rotate(8deg)}
+.tb-rules li:nth-child(2)::before{background:#1d6fe0}.tb-rules li:nth-child(3)::before{background:#2dc653}.tb-rules li:nth-child(4)::before{background:#e6197e}.tb-rules li:nth-child(5)::before{background:#12b5b0}
+.tb-roster{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px;max-height:34vh;overflow:auto}
+.tb-pl{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:99px;padding:5px 14px 5px 5px;font-weight:700;font-size:clamp(14px,1.3vw,22px)}
+.tb-pl.off{opacity:.4}
+/* Intro */
+.tb-intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2vh}
+.tb-rn{font:400 clamp(20px,2vw,32px) Impact,"Arial Black",sans-serif;letter-spacing:.1em;color:#ffd400;text-transform:uppercase}
+.tb-who{display:flex;align-items:center;gap:20px}
+.tb-who h1{margin:0;font:400 clamp(54px,9vw,150px)/1 Impact,"Arial Black",sans-serif;color:#fff;text-shadow:.05em .05em 0 #e6197e;transform:rotate(-2deg)}
+.tb-malt{margin:0;font:400 clamp(40px,6vw,100px) Impact,"Arial Black",sans-serif;color:#ffd400;text-shadow:.05em .05em 0 #ff7a1a;transform:rotate(2deg);animation:tbpop .5s}
+@keyframes tbpop{from{transform:scale(.4) rotate(8deg);opacity:0}}
+/* Spiel */
+.tb-play{flex:1;display:flex;flex-direction:column;min-height:0}
+.tb-bar-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:10px}
+.tb-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:99px;padding:4px 16px 4px 4px;font-size:clamp(16px,1.6vw,26px)}
+.tb-time{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:30%}
+.tb-time b{font:400 clamp(40px,5vw,80px)/1 Impact,"Arial Black",sans-serif;color:#ffd400;min-width:1.6em;text-align:right}
+.tb-time b.hot{color:#ff4b4b;animation:tbpulse .5s infinite}
+.tb-barwrap{flex:1;height:18px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden}
+.tb-barwrap u{display:block;height:100%;background:linear-gradient(90deg,#2dc653,#ffd400);border-radius:99px;transition:width .2s linear}
+.tb-barwrap u.hot{background:#ff4b4b}
+.tb-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr clamp(240px,24vw,420px);gap:20px}
+.tb-cvbox{display:flex;align-items:center;justify-content:center;min-height:0}
+.tb-cvwrap{position:relative;width:min(100%,calc((100vh - 190px) * 4 / 3));aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px #ffd400,0 12px 0 6px #ff7a1a,0 20px 40px rgba(0,0,0,.5);background:#fffdf6}
+.tb-cvwrap canvas{width:100%;height:100%;display:block}
+.tb-side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.tb-side .tb-card{min-height:0;overflow:hidden}
+.tb-side .tb-card:first-child{flex:1.3}
+.tb-feed,.tb-score{list-style:none;margin:0;padding:0;font-size:clamp(14px,1.3vw,21px)}
+.tb-feed li{padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:tbpop .25s}
+.tb-feed li b{color:#ffd400}.tb-feed li.ok{color:#5df08a}.tb-feed li.ok b{color:#5df08a}.tb-feed li.ok em{font-style:normal;background:#2dc653;color:#06310f;border-radius:99px;padding:0 .5em;margin-left:.3em}
+.tb-feed li.near{color:#ff9f1c}.tb-feed li.empty{opacity:.5}
+.tb-score li{display:flex;justify-content:space-between;padding:3px 0}
+.tb-score li.solved{color:#5df08a}.tb-score li.drawer{color:#ffd400}.tb-score li.off{opacity:.4}.tb-score li b{font-family:Impact,"Arial Black",sans-serif;font-weight:400}
+.tb-foot{display:flex;gap:10px;justify-content:flex-end;padding-top:8px}
+.tb-over{position:absolute;inset:0;background:rgba(44,14,85,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;animation:tbpop .3s}
+.tb-over small{font:400 clamp(16px,1.6vw,26px) Impact,"Arial Black",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#12b5b0}
+.tb-over h2{margin:0;font:400 clamp(44px,7vw,120px)/1 Impact,"Arial Black",sans-serif;color:#ffd400;text-shadow:.05em .05em 0 #e6197e;transform:rotate(-2deg)}
+.tb-svs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tb-sv{background:#2dc653;color:#06310f;font-weight:900;border-radius:99px;padding:.2em .8em;font-size:clamp(15px,1.5vw,24px)}
+.tb-sv em{font-style:normal;opacity:.8}
+.tb-dr{margin:0;font-size:clamp(16px,1.6vw,26px)}.tb-dr b{color:#ffd400}
+.tb-none{margin:0;font-size:clamp(20px,2vw,32px);color:#ff9f9f}
+/* Siegerehrung */
+.tb-final{flex:1;display:flex;flex-direction:column;align-items:center;gap:1.4vh;overflow:auto;padding-bottom:10px}
+.tb-final .tb-logo{font-size:clamp(34px,4.5vw,70px)}
+.tb-h2{margin:0;font:400 clamp(24px,2.6vw,42px) Impact,"Arial Black",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#12b5b0}
+.tb-podium{display:flex;align-items:flex-end;justify-content:center;gap:2vw;min-height:36vh}
+.tb-pod{display:flex;flex-direction:column;align-items:center;width:clamp(150px,20vw,320px);animation:tbrise .8s both}
+.tb-pod.p1{animation-delay:.5s}.tb-pod.p2{animation-delay:.25s}.tb-pod.p3{animation-delay:0s}
+@keyframes tbrise{from{transform:translateY(80px);opacity:0}}
+.tb-pod .nm{font-size:clamp(18px,2vw,32px);margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-pod .sc{color:#ffd400;font-weight:900;font-size:clamp(14px,1.5vw,24px)}
+.tb-step{width:100%;margin-top:6px;border-radius:12px 12px 0 0;display:flex;align-items:flex-start;justify-content:center;font:400 clamp(36px,5vw,80px)/1.2 Impact,"Arial Black",sans-serif;color:#2c0e55}
+.tb-pod.p1 .tb-step{height:20vh;background:#ffd400}.tb-pod.p2 .tb-step{height:14vh;background:#e8e8f0}.tb-pod.p3 .tb-step{height:10vh;background:#ff9f55}
+.tb-pod.empty{visibility:hidden}
+.tb-titles{display:flex;gap:2vw;flex-wrap:wrap;justify-content:center}
+.tb-title{background:rgba(0,0,0,.3);border:3px solid #e6197e;border-radius:16px;padding:10px 26px;text-align:center;min-width:clamp(220px,26vw,420px)}
+.tb-title.d{border-color:#1d6fe0}
+.tb-title small{display:block;font:400 clamp(15px,1.4vw,22px) Impact,"Arial Black",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd400}
+.tb-title b{display:block;font-size:clamp(22px,2.6vw,42px)}.tb-title span{opacity:.75}
+.tb-rest{margin:0;padding:0 0 0 1.5em;font-size:clamp(14px,1.3vw,20px);columns:2;column-gap:3em}
+.tb-rest li{padding:2px 0}.tb-rest li b{margin-left:.6em;color:#ffd400}
+/* Spielauswahl-Kachel und Hero */
+.hero-bg.tabu{background:radial-gradient(120% 100% at 30% 0%,#5a1f9a,#2c0e55)}
+.tb-hero{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tb-hero .tb-blocks{position:absolute;z-index:0;height:100%;opacity:.28;transform:skewX(-12deg) scaleX(1.3)}
+.tb-hero-in{position:absolute;z-index:1;left:5%;top:11%;text-align:left}
+.tb-hero .tb-logo{font-size:clamp(44px,6.2vw,104px)}
+.tb-claim{margin:.5em 0 0;font:400 clamp(14px,1.5vw,26px) Impact,"Arial Black",sans-serif;letter-spacing:.14em;color:#fff;background:#1a0a33;display:inline-block;padding:.2em .8em;transform:rotate(-1deg)}
+.tb-hero-doodles span{position:absolute;font:900 clamp(40px,6vw,100px) Impact,sans-serif;color:rgba(255,212,0,.35)}
+.tb-hero-doodles span:nth-child(1){left:12%;top:20%;transform:rotate(-18deg)}.tb-hero-doodles span:nth-child(2){right:14%;top:16%;color:rgba(230,25,126,.5)}.tb-hero-doodles span:nth-child(3){right:20%;bottom:16%;color:rgba(45,198,83,.45)}
+.poster-tabu{position:absolute;inset:0;background:radial-gradient(120% 100% at 30% 0%,#5a1f9a,#2c0e55);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.poster-tabu .tb-blocks{position:absolute;z-index:0;height:100%;opacity:.3;transform:skewX(-12deg) scaleX(1.4)}
+.poster-tabu .tb-logo{position:relative;font-size:clamp(34px,3.6vw,58px);flex-direction:column;gap:.1em;align-items:center}
+/* Handy */
+.tp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-top:10px solid #e6197e}
+.tp-logo{display:flex;align-items:center;gap:6px;font:400 30px Impact,"Arial Black",sans-serif;transform:rotate(-3deg)}
+.tp-logo b{color:#ffd400;text-shadow:2px 2px 0 #ff7a1a;font-weight:400}.tp-logo i{font-style:normal;background:#e6197e;padding:0 8px;border-radius:5px;font-size:.7em}
+.tp-sc{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 14px;font-weight:900}
+.tp-main{padding:0 14px 24px;max-width:560px;margin:0 auto}
+.tp-card{background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;margin-top:10px}
+.tp-card.c{text-align:center}.tp-card h2{margin:6px 0;font:400 32px Impact,"Arial Black",sans-serif;letter-spacing:.04em;color:#fff}
+.tp-card small{display:block;opacity:.75;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.tp-card.ok{border-color:#2dc653}.tp-card.ok h2{color:#5df08a}
+.tp-word{font:400 clamp(40px,12vw,64px)/1.05 Impact,"Arial Black",sans-serif;color:#ffd400;text-shadow:3px 3px 0 #ff7a1a;margin:8px 0;word-break:break-word}
+.tp-pts{font:400 34px Impact,"Arial Black",sans-serif;color:#5df08a;margin:6px 0}
+.tp-star{font-weight:900;color:#ffd400;margin:4px 0}
+.tp-dim{opacity:.65;font-size:14px;margin:10px 0 0}
+.tp-timebar{position:relative;height:30px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;margin-top:6px}
+.tp-timebar u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2dc653,#ffd400);transition:width .25s linear}
+.tp-timebar u.hot{background:#ff4b4b}
+.tp-timebar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 22px Impact,"Arial Black",sans-serif;color:#1a0a33}
+.tp-wordbar{display:flex;align-items:baseline;gap:10px;background:#ffd400;color:#2c0e55;border-radius:12px;padding:8px 14px;margin:8px 0}
+.tp-wordbar small{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.08em}.tp-wordbar b{font:400 30px Impact,"Arial Black",sans-serif}
+.tp-cvbox{border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px #ffd400;background:#fffdf6;touch-action:none;line-height:0}
+.tp-cvbox canvas{width:100%;height:auto;aspect-ratio:4/3;display:block;touch-action:none}
+.tp-tools{margin-top:12px}
+.tp-colors{display:flex;gap:8px;justify-content:space-between}
+.tp-col{flex:1;aspect-ratio:1;max-width:46px;border-radius:50%;border:3px solid rgba(255,255,255,.4);padding:0}
+.tp-col.on{border-color:#ffd400;transform:scale(1.15);box-shadow:0 0 0 3px #3b1370,0 0 0 5px #ffd400}
+.tp-row{display:flex;gap:8px;margin-top:12px;align-items:center}
+.tp-sizes{display:flex;gap:6px;margin-right:auto}
+.tp-sz{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14);border:2px solid transparent;display:flex;align-items:center;justify-content:center;padding:0}
+.tp-sz i{display:block;background:#fff;border-radius:50%}.tp-sz.on{border-color:#ffd400;background:rgba(255,212,0,.2)}
+.tp-ico{height:48px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;border:0;font-weight:900;font-size:15px}
+.tp-gh{display:flex;justify-content:space-between;align-items:center;gap:8px}.tp-by{opacity:.8;font-weight:700}
+.tp-gin{display:flex;gap:8px;margin-top:10px}
+.tp-gin input{flex:1;min-width:0;font:700 20px "Trebuchet MS",Arial,sans-serif;padding:12px 14px;border-radius:12px;border:3px solid #ffd400;background:#fffdf6;color:#2c0e55}
+.tp-gin .tb-btn{font-size:18px;padding:.5em 1em}
+.tp-mine{list-style:none;margin:12px 0 0;padding:0}
+.tp-mine li{padding:7px 12px;margin-top:6px;background:rgba(255,255,255,.1);border-radius:10px;font-weight:700;text-decoration:line-through;text-decoration-color:rgba(255,100,100,.8)}
+.tp-mine li.near{text-decoration:none;background:rgba(255,159,28,.25);color:#ffb347}.tp-mine li em{font-style:normal;font-weight:900;margin-left:6px}
+.tp-pod{list-style:none;margin:12px 0 0;padding:0;text-align:left}.tp-pod li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.18)}.tp-pod b{color:#ffd400}
+@media (max-width:900px){.tb-lobby{grid-template-columns:1fr}.tb-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -4411,7 +4597,7 @@ function sideHTML() {
   const lv = H.plan.map((li, i) => `<span class="${i < H.levelIdx || (i === H.levelIdx && H.phase !== 'lobby' && H.phase !== 'round') ? 'done' : ''} ${i === H.levelIdx && H.phase !== 'final' ? 'cur' : ''} ">${i + 1}</span>`).join('');
   return `${H.phase === 'lobby' ? '' : `
     <div class="pbox"><h3>Raum ${esc(H.code)}</h3>
-      <div class="row mt" style="justify-content:center"><button class="btn dark" data-act="fs">⛶ Vollbild</button>${H.phase === 'round' || H.phase === 'reveal' ? `<button class="btn dark ${hv.armEnd ? 'arm' : ''}" data-act="end">${hv.armEnd ? 'Wirklich beenden?' : 'Spiel beenden'}</button>` : ''}</div>
+      <div class="row mt" style="justify-content:center"><button class="btn dark" data-act="fs">⛶ Vollbild</button>${H.phase === 'round' || H.phase === 'reveal' ? `<button class="btn dark ${hv.armEnd ? 'arm' : ''}" data-act="end">${hv.armEnd ? 'Wirklich auswerten?' : '🏁 Jetzt auswerten'}</button>` : ''}</div>
     </div>`}
     <div class="pbox"><h3>Spieler (${H.order.length})</h3><div class="roster">${tiles}</div></div>
     <div class="pbox chatbox"><h3>Fan-Chat</h3><div class="chatlist" id="h-chat">${chatListHTML(H.chat || [], 10)}</div><p class="hint mb0">Schreiben und Pyro zünden geht auf dem Handy – in der Lobby und zwischen den Rounds.</p></div>
@@ -4454,17 +4640,22 @@ const GAMES = {
     text: 'Wer hat’s gesagt? Zitate großer Denkerinnen und Denker erraten – gemeinsam am Fernseher, getippt wird auf dem Handy.',
     info: ['Oben steht die Frage oder das Zitat, darunter vier Antworten.', 'Mal wird die Person gesucht, mal fehlt ein Wort im Zitat, mal muss ein Zitat zugeordnet werden.', 'Jede richtige Antwort gibt einen Punkt. Bei Gleichstand gewinnt, wer schneller getippt hat.', 'Haben die Hälfte getippt, gibt es 15 Sekunden letzten Aufruf.'],
   },
+  tabu: {
+    title: 'TABU ACU', meta: ['Zeichnen &amp; Raten', '2–30 Spieler', 'Jeder malt 2 Mal'], tag: 'Neu',
+    text: 'Einer malt auf dem Handy, alle anderen raten – der Fernseher zeigt die Zeichnung live. 100 Begriffe aus Sport, Natur, Essen, Kultur, Promis und Popkultur.',
+    info: ['Eine Person malt den Begriff auf dem Handy, alle sehen es auf dem Fernseher.', 'Die anderen tippen ihre Wörter am Handy – so oft sie wollen, bis es stimmt.', '60 Sekunden pro Bild. Schneller erraten gibt mehr Punkte (5–10). Wird nichts erraten, gibt es keine Punkte.', 'Jeder malt genau 2 Mal – mehr Spieler, mehr Runden.', 'Am Ende: Top 3, bester Rater und bester Zeichner. Mit „Jetzt auswerten“ kann der Fernseher das Spiel jederzeit beenden.'],
+  },
   bistro: {
     title: 'Bistro Memory', meta: ['Merkspiel', '4–32 Spieler', 'Zweierteams · K.-o.'], tag: 'Neu',
     text: 'Merkt euch die Bestellung – im Zweierteam, K.-o.-Turnier.',
-    info: ['Zweierteams, zugelost. Ihr merkt euch alles gemeinsam und bestellt zu zweit.', 'Drei Runden pro Duell, bei Gleichstand Stechen.', 'Erstes Team fertig: 10 Sekunden für das andere.', 'Auf Durchsagen achten!'],
+    info: ['Zweierteams, zugelost. Ihr merkt euch alles gemeinsam und bestellt zu zweit.', 'Drei Runden pro Duell, bei Gleichstand Stechen.', 'Die Artikel rollen übers Band, jeder etwas schneller als der vorige.', 'Erstes Team fertig: 6 Sekunden für das andere. Alles richtig in halber Zeit gibt einen Blitz-Bonus.'],
   },
 };
 function hubHeroHTML() {
   const g = GAMES[HUB.sel];
   const saved = store.get('hgq-host');
   const canResume = HUB.sel === 'hopper' && saved && saved.phase !== 'final' && Date.now() - saved.created < 24 * 3600e3 && saved.order && saved.order.length;
-  return `<div class="hero-bg ${HUB.sel}">${HUB.sel === 'hopper' ? '<canvas id="hero-stage"></canvas>' : HUB.sel === 'bistro' ? biSceneSVG().replace('xMidYMid meet', 'xMidYMid slice') : `<img src="${IMG.philoHeader}" alt="Zwei Männer lachen ausgelassen in einer alten Kneipe">`}</div>
+  return `<div class="hero-bg ${HUB.sel}">${HUB.sel === 'hopper' ? '<canvas id="hero-stage"></canvas>' : HUB.sel === 'bistro' ? biSceneSVG().replace('xMidYMid meet', 'xMidYMid slice') : HUB.sel === 'tabu' ? tbHeroHTML() : `<img src="${IMG.philoHeader}" alt="Zwei Männer lachen ausgelassen in einer alten Kneipe">`}</div>
     <div class="hero-shade"></div>
     <div class="hero-info">
       <h1 class="${HUB.sel === 'philo' ? 'serif' : ''}">${g.title}</h1>
@@ -4489,7 +4680,7 @@ function renderLanding() {
     <aside class="hub-login" id="hub-login">${hubLoginHTML()}</aside>
     <section class="hub-row"><h2>Spiele</h2>
       <div class="tiles">${Object.entries(GAMES).map(([id, g]) => `<div class="tile ${id} ${HUB.sel === id ? 'sel' : ''}" tabindex="0" data-act="hubsel" data-id="${id}" aria-label="${g.title}">
-        ${id === 'hopper' ? `<div class="poster-hopper">${emblemSVG()}<span>HOPPER<br>GEO QUIZ</span></div>` : id === 'bistro' ? `<div class="poster-bistro">${biSceneSVG()}<div class="pb-cond" style="left:${biAt(4.4, 4.7, 0).l};top:${biAt(4.4, 4.7, 0).t}">${biConductorSVG(200)}</div><div class="pb-shade"></div>${biLogo(40)}<span class="t">Bistro<br>Memory</span></div>` : `<div class="poster-philo" style="background-image:url(${IMG.philoTile})"><span class="t">Philosophen<br>zitieren</span></div>`}
+        ${id === 'tabu' ? tbPosterHTML() : id === 'hopper' ? `<div class="poster-hopper">${emblemSVG()}<span>HOPPER<br>GEO QUIZ</span></div>` : id === 'bistro' ? `<div class="poster-bistro">${biSceneSVG()}<div class="pb-cond" style="left:${biAt(4.4, 4.7, 0).l};top:${biAt(4.4, 4.7, 0).t}">${biConductorSVG(200)}</div><div class="pb-shade"></div>${biLogo(40)}<span class="t">Bistro<br>Memory</span></div>` : `<div class="poster-philo" style="background-image:url(${IMG.philoTile})"><span class="t">Philosophen<br>zitieren</span></div>`}
         ${g.tag ? `<span class="badge">${g.tag}</span>` : ''}</div>`).join('')}</div>
       ${local ? '<p class="hub-note">Hinweis: Diese Datei ist gerade nur auf diesem Gerät geöffnet. Damit Handys sich per QR-Code einloggen können, muss sie online liegen.</p>' : ''}
     </section>
@@ -4917,17 +5108,19 @@ document.addEventListener('click', e => {
   const a = el.dataset.act;
   if (a === 'new') { SND.unlock(); sesStartGame('hopper'); SND.coin(); flash(); }
   else if (a === 'lab') startLab();
+  else if (a.startsWith('tb') || a.startsWith('tp')) tbClick(a, el);
   else if (a === 'phnew') { SND.unlock(); sesStartGame('philo'); }
   else if (a === 'phask') phAsk();
   else if (a === 'phreveal') phReveal();
   else if (a === 'phnext') phNext();
-  else if (a === 'phend') phFinish();
+  else if (a === 'phend') { if (!PHG) return; if (!PHG.armEnd) { PHG.armEnd = true; phRender(); setTimeout(() => { if (PHG && PHG.armEnd) { PHG.armEnd = false; if (PHG.phase !== 'final') phRender(); } }, 4000); } else { PHG.armEnd = false; phFinish(); } }
   else if (a === 'phhome') phLeave();
   else if (a === 'bidraw') biDraw();
   else if (a === 'bistart') biStartTournament();
   else if (a === 'biback') { if (BG) { BG.phase = 'lobby'; BG.teams = []; BG.out = null; biSyncAll(); biRender(); } }
   else if (a === 'binext') biGoOn();
   else if (a === 'bipause') biTogglePause();
+  else if (a === 'bieval') { if (!BG) return; if (!BG.armEnd) { BG.armEnd = true; biRender(); setTimeout(() => { if (BG && BG.armEnd) { BG.armEnd = false; biRender(); } }, 4000); } else biEvaluateNow(); }
   else if (a === 'birestart') { if (!BG) return; if (!BG.armRestart) { BG.armRestart = true; biRender(); setTimeout(() => { if (BG) { BG.armRestart = false; biRender(); } }, 4000); } else { BG.armRestart = false; biRestart(); } }
   else if (a === 'birestart2') biRestart();
   else if (a === 'bihome') { if (!BG) return; if (BG.phase === 'lobby' || BG.armHome) biLeave(); else { BG.armHome = true; biRender(); setTimeout(() => { if (BG) { BG.armHome = false; biRender(); } }, 4000); } }
@@ -5400,7 +5593,7 @@ function phQuestionHTML() {
   return `<div class="qbar"><span class="kind">${esc(phHostKind(q))}</span><span id="ph-clock" class="clockp"></span><span class="cnt">${done}/${c.parts.length} getippt</span></div>
     <div class="menu-card qcard">${phQuoteHTML(q)}${q.kind === 'which' ? `<p class="pr">Welches Zitat stammt von</p><p class="which">${esc(q.person)}?</p>` : ''}</div>
     ${phOptsHTML(q, false)}
-    ${c.parts.length > done ? `<div class="pub-btns"><button class="brass ghost" data-act="phreveal">Ohne die Fehlenden auflösen</button></div>` : ''}`;
+    <div class="pub-btns">${c.parts.length > done ? `<button class="brass ghost" data-act="phreveal">Ohne die Fehlenden auflösen</button>` : ''}${phEndBtn()}</div>`;
 }
 function phRevealHTML() {
   const c = PHG.cur, q = c.q, last = PHG.qIdx + 1 >= PHG.qs.length;
@@ -5408,8 +5601,9 @@ function phRevealHTML() {
     <div class="menu-card qcard">${phQuoteHTML(q)}${q.kind === 'which' ? `<p class="pr">Welches Zitat stammt von</p><p class="which">${esc(q.person)}?</p>` : ''}</div>
     ${phOptsHTML(q, true)}
     <div class="menu-card explain"><p class="who">${esc(q.who)}</p><p class="src">${esc(q.src)}</p>${q.unsure || q.fake ? `<p class="warnp">${q.fake ? '⚠ Falsch zugeschrieben' : '⚠ Zuschreibung unsicher'}</p>` : ''}</div>
-    <div class="pub-btns"><button class="brass" data-act="phnext">${last ? 'Zur Siegerehrung' : 'Nächste Runde ausschenken'}</button>${last ? '' : '<button class="brass ghost" data-act="phend">Stammtisch beenden</button>'}</div>`;
+    <div class="pub-btns"><button class="brass" data-act="phnext">${last ? 'Zur Siegerehrung' : 'Nächste Runde ausschenken'}</button>${last ? '' : phEndBtn()}</div>`;
 }
+function phEndBtn() { return `<button class="brass ghost ${PHG.armEnd ? 'arm' : ''}" data-act="phend">${PHG.armEnd ? 'Wirklich auswerten?' : '🏁 Jetzt auswerten'}</button>`; }
 function phFinalHTML() {
   const rk = phRanking(), w = rk[0];
   return `<div class="menu-card final"><h2>Stammtischkönig</h2><p class="king">${w ? esc(w.name) : '–'}</p>${w ? `<p class="mc-sub">${w.score} von ${PHG.qs.length} richtig</p>` : ''}<div class="rule"></div>
@@ -5719,8 +5913,11 @@ function biStaffSVG(h = 200) {
 let BG = null;
 const biConns = new Map();
 const BT = { auto: 'bots', plan: null, force: null, forceOut: null, tempo: 1 }; // Testmodus (nur in der Testversion benutzt)
-const BI_SHOW_MS = 5000, BI_FINAL_SHOW_MS = 3000, BI_GAP_MS = 650, BI_LAST_MS = 10000;
-const BI_LEVELS = [{ key: 'leicht', min: 3, max: 4 }, { key: 'mittel', min: 5, max: 6 }, { key: 'schwer', min: 7, max: 8 }];
+// Takt: Millisekunden pro Artikel je Runde (leicht, mittel, schwer, Stechen). Jeder Artikel kommt 10 % schneller als der vorige.
+const BI_SHOW = { normal: [2500, 1800, 1400, 1300], final: [1800, 1400, 1200, 1100] };
+const BI_MIN_MS = 600, BI_SPEEDUP = 0.9, BI_LAST_MS = 6000, BI_LIMIT_PER = 2500;
+const BI_LEN = [4, 6, 8, 10]; // Artikel je Runde (leicht, mittel, schwer, Stechen)
+const BI_LEVELS = [{ key: 'leicht' }, { key: 'mittel' }, { key: 'schwer' }];
 const biT = ms => ms * ((typeof window !== 'undefined' && window.BI_TIME) || 1);
 const bnow = () => !BG ? Date.now() : (BG.paused ? BG.pauseAt : Date.now()) - BG.pauseTotal;
 const biRand = n => Math.floor(Math.random() * n);
@@ -5742,7 +5939,10 @@ const BSND = (() => {
   function bell(f, at, vol = 0.12) { tone(f, 1.6, { vol, at }); tone(f * 2, 0.9, { vol: vol * 0.35, at }); tone(f * 3.01, 0.5, { vol: vol * 0.12, at }); }
   return {
     gong() { bell(659, 0); bell(523, 0.42); bell(392, 0.84); },
-    place() { tone(520, 0.12, { type: 'triangle', vol: 0.12 }); tone(260, 0.18, { vol: 0.1, at: 0.02 }); },
+    place(k = 0) { const m = 1 + Math.min(k, 12) * 0.06; tone(520 * m, 0.12, { type: 'triangle', vol: 0.12 }); tone(260 * m, 0.18, { vol: 0.1, at: 0.02 }); },
+    beat() { tone(85, 0.1, { vol: 0.18, to: 50 }); },
+    hit(i = 0) { const m = Math.pow(1.06, Math.min(i, 12)); tone(660 * m, 0.14, { type: 'triangle', vol: 0.11 }); tone(990 * m, 0.18, { type: 'triangle', vol: 0.07, at: 0.05 }); },
+    miss() { tone(150, 0.22, { type: 'sawtooth', vol: 0.07, to: 90 }); },
     away() { tone(400, 0.12, { type: 'triangle', vol: 0.05, to: 300 }); },
     tick() { tone(1100, 0.06, { type: 'square', vol: 0.04 }); },
     good() { tone(784, 0.18, { type: 'triangle', vol: 0.1 }); tone(1047, 0.3, { type: 'triangle', vol: 0.1, at: 0.12 }); },
@@ -5835,7 +6035,7 @@ function biStartDuel() {
 }
 function biNewRound() {
   const D = BG.cur, no = D.no, stechen = no >= 3, lvl = BI_LEVELS[Math.min(2, no)];
-  const len = lvl.min + biRand(lvl.max - lvl.min + 1);
+  const len = BI_LEN[Math.min(3, no)];
   // Einzige Durchsage: umgekehrte Wagenreihung (im Finale in Runde 3 garantiert, sonst zufällig)
   let rule = null;
   if (D.final && !stechen) rule = no === 2 ? 'reverse' : null;
@@ -5848,14 +6048,17 @@ function biNewRound() {
   const reverse = rule === 'reverse', n = order.length;
   const slots = reverse ? order.slice().reverse() : order.slice();
   const pos = slots.map((_, s) => reverse ? n - s : s + 1);
-  const showMs = biT(D.final ? BI_FINAL_SHOW_MS : BI_SHOW_MS), gap = biT(BI_GAP_MS);
+  // Fließband: je Artikel ein Takt, der von Artikel zu Artikel kürzer wird; jeder Artikel ist zwei Takte lang auf dem Band
+  const base = (D.final ? BI_SHOW.final : BI_SHOW.normal)[Math.min(3, no)];
+  const durs = order.map((_, i) => biT(Math.max(BI_MIN_MS, base * Math.pow(BI_SPEEDUP, i))));
+  const lives = durs.map(d => d * 2), starts = []; let acc = 0; durs.forEach(d => { starts.push(acc); acc += d; });
   const steps = [];
-  steps.push({ k: 'call', ms: biT(3300) }, { k: 'show', ms: seq.length * (showMs + gap) + biT(400) });
-  if (reverse) steps.push({ k: 'reverse', ms: biT(6500) }); else steps.push({ k: 'go', ms: biT(1600) });
+  steps.push({ k: 'call', ms: biT(1600) }, { k: 'show', ms: starts[n - 1] + lives[n - 1] + biT(300) });
+  if (reverse) steps.push({ k: 'reverse', ms: biT(3500) }); else steps.push({ k: 'go', ms: biT(1000) });
   steps.push({ k: 'input' });
   const mk = () => ({ slots: Array(n).fill(null), hist: [], done: false, doneAt: 0 });
   D.R = { no, level: stechen ? 'stechen' : lvl.key, seq, order, slots, pos, reverse,
-    showMs, gap, steps, si: 0, stepAt: bnow(), input: [mk(), mk()], first: null, deadline: null, res: null };
+    starts, durs, lives, steps, si: 0, stepAt: bnow(), input: [mk(), mk()], first: null, deadline: null, res: null };
   BG.autoAt = null; BG.lastShown = -1;
   biStepEnter();
 }
@@ -5865,6 +6068,7 @@ function biStepEnter() {
   R.stepAt = bnow();
   if (st.k === 'reverse') BSND.gong();
   if (st.k === 'call') BSND.place();
+  if (st.k === 'input') { R.inputAt = bnow(); R.limitMs = biT(BI_LIMIT_PER * R.slots.length) * (window.BI_LIMIT_X || 1); R.deadline = R.inputAt + R.limitMs; BG.lastTick = -1; }
   biSyncAll(); biRender();
 }
 function biNextStep() { const R = BG.cur.R; R.si++; biStepEnter(); }
@@ -5892,15 +6096,16 @@ function biInput(pid, m) {
 }
 function biTeamDone(side) {
   const R = BG.cur.R, S = R.input[side]; if (S.done) return;
-  S.done = true; S.doneAt = bnow(); BSND.good();
-  if (R.first == null) { R.first = side; R.deadline = bnow() + biT(BI_LAST_MS); }
-  if (R.input.every(x => x.done)) biReveal(); else { biSyncAll(); biRender(); }
+  S.done = true; S.real = true; S.doneAt = bnow(); BSND.good();
+  if (R.first == null) { R.first = side; R.deadline = Math.min(R.deadline || Infinity, bnow() + biT(BI_LAST_MS) * (window.BI_LIMIT_X || 1)); }
+  if (R.input.every(x => x.done)) biReveal(); else { biSyncAll(); biRender(); if (R.first === side) biFlashMood('cheer', 1400); }
 }
 function biScore(R, side) {
   const S = R.input[side], n = R.slots.length; let correct = 0;
   S.slots.forEach((it, s) => { if (it && it === R.slots[s]) correct++; });
   const bonus = R.first === side && correct >= n / 2 ? 1 : 0;
-  return { correct, bonus, pts: correct / 2 + bonus };
+  const blitz = S.real && correct === n && S.doneAt - R.inputAt <= R.limitMs * 0.5 ? 0.5 : 0; // fehlerlos in der halben Zeit
+  return { correct, bonus, blitz, pts: correct / 2 + bonus + blitz };
 }
 function biReveal() {
   const D = BG.cur, R = D.R;
@@ -5910,9 +6115,59 @@ function biReveal() {
   D.log.push({ level: R.level, pts: [R.res[0].pts, R.res[1].pts] });
   R.comment = biComment(R);
   R.steps.push({ k: 'reveal' }); R.si = R.steps.length - 1; R.stepAt = bnow();
-  BG.autoAt = bnow() + biT(15000);
-  (R.res[0].correct + R.res[1].correct > 0 ? BSND.good : BSND.bad)();
-  biSyncAll(); biRender();
+  BG.autoAt = bnow() + biT(8000);
+  BG.revealUntil = Date.now() + 450 + R.slots.length * 170 + 700;
+  biSyncAll(); biRender(); biRevealSeq(R);
+}
+function biFlashMood(m, ms) {
+  const st = document.getElementById('bi-stage'); if (!st) return;
+  st.dataset.mood = m; clearTimeout(biFlashMood.t);
+  biFlashMood.t = setTimeout(() => { const s = document.getElementById('bi-stage'); if (s && s.dataset.mood === m) s.dataset.mood = ''; }, ms);
+}
+// Auflösung Feld für Feld: Treffer-Ton, Fahrgäste jubeln oder schütteln den Kopf
+function biRevealSeq(R) {
+  const n = R.slots.length;
+  for (let s = 0; s < n; s++) setTimeout(() => {
+    if (!BG || BG.paused || !BG.cur || BG.cur.R !== R) return;
+    const h = [0, 1].filter(side => { const it = R.input[side].slots[s]; return it && it === R.slots[s]; }).length;
+    if (h) BSND.hit(s); else BSND.miss();
+    const st = document.getElementById('bi-stage'); if (st) st.dataset.mood = h ? 'cheer' : 'shake';
+  }, 450 + s * 170);
+  setTimeout(() => {
+    if (!BG || !BG.cur || BG.cur.R !== R) return;
+    const st = document.getElementById('bi-stage'); if (st) st.dataset.mood = biMood(R);
+    (R.res[0].correct + R.res[1].correct > 0 ? BSND.good : BSND.bad)();
+  }, 450 + n * 170 + 250);
+}
+// Fließband: neuer Artikel rollt von rechts über die Theke
+function biSpawnBelt(R, k) {
+  const el = document.getElementById('bi-item'), stage = document.getElementById('bi-stage'); if (!el) return;
+  const it = R.seq[k], d = document.createElement('div');
+  d.className = 'bi-belt-it'; d.style.setProperty('--life', R.lives[k] + 'ms'); d.style.zIndex = String(40 - k);
+  d.innerHTML = `<div class="bi-belt-in"><div class="bi-plate ${it.crossed ? 'crossed' : ''}"><span class="bi-pos">${it.crossed ? '✕' : it.pos}</span><div class="bi-ware">${biIcon(it.item, 210, it.crossed)}</div><div class="bi-tray"></div><span class="bi-iname">${esc(BI_NAME[it.item])}</span></div></div>`;
+  el.appendChild(d); setTimeout(() => d.remove(), R.lives[k] + 150);
+  if (stage) { stage.classList.toggle('rush', R.durs[k] < biT(1500)); stage.classList.remove('serve'); void stage.offsetWidth; stage.classList.add('serve'); }
+}
+// Wettlauf: beide Teams sehen live, wie weit der Gegner ist
+function biRenderRace() {
+  const el = document.getElementById('bi-race'); if (!el || !BG) return;
+  const R = BG.phase === 'duel' && BG.cur ? BG.cur.R : null, st = biStep();
+  if (!R || !st || st.k !== 'input') { if (el.dataset.k) { el.className = 'bi-race'; el.innerHTML = ''; el.dataset.k = ''; } return; }
+  const D = BG.cur, key = D.m.r + '.' + D.m.i + '.' + R.no;
+  if (el.dataset.k !== key) {
+    el.dataset.k = key; el.className = 'bi-race on';
+    el.innerHTML = `<div class="bi-race-time"><i></i></div>` + [0, 1].map(s => `<div class="bi-race-lane s${s}"><span class="rn">${esc(BG.teams[D.m.t[s]].name)}</span><div class="rt"><i></i></div><b class="rc"></b></div>`).join('');
+  }
+  const n = R.slots.length, f = [0, 1].map(s => R.input[s].slots.filter(x => x != null).length);
+  el.querySelectorAll('.bi-race-lane').forEach((ln, s) => {
+    const S = R.input[s];
+    ln.querySelector('.rt i').style.width = (S.done ? 100 : f[s] / n * 100) + '%';
+    ln.querySelector('.rc').textContent = S.done ? '✓ FERTIG' : f[s] + '/' + n;
+    ln.classList.toggle('done', S.done);
+    ln.classList.toggle('lead', !S.done && f[s] > f[1 - s]);
+  });
+  const left = Math.max(0, (R.deadline || 0) - bnow());
+  el.querySelector('.bi-race-time i').style.width = Math.min(100, left / R.limitMs * 100) + '%';
 }
 function biMood(R) {
   const n = R.slots.length, avg = (R.res[0].correct + R.res[1].correct) / (2 * n);
@@ -5936,13 +6191,23 @@ function biAfterReveal() {
   let w = D.total[0] > D.total[1] ? 0 : D.total[1] > D.total[0] ? 1 : null;
   if (w == null) { const S = D.R.input; w = S[0].doneAt && (!S[1].doneAt || S[0].doneAt <= S[1].doneAt) ? 0 : 1; }
   D.m.pts = D.total.slice(); biAdvance(D.m, w); D.winner = w;
-  D.R = null; BG.phase = 'won'; BG.autoAt = bnow() + biT(10000);
+  D.R = null; BG.phase = 'won'; BG.autoAt = bnow() + biT(5000);
   BSND.fanfare(); biSyncAll(); biRender();
+}
+// Turnier sofort auswerten: Siegerteam = meiste gewonnene Duelle, dann meiste Punkte (laufendes Duell zählt mit)
+function biEvaluateNow() {
+  if (!BG || !BG.teams.length || ['lobby', 'teams', 'ceremony'].includes(BG.phase)) return;
+  const st = BG.teams.map(() => ({ w: 0, p: 0 }));
+  for (const r of BG.rounds) for (const m of r) if (m.win != null && !m.bye) { st[m.t[m.win]].w++; for (const s of [0, 1]) if (m.t[s] != null) st[m.t[s]].p += m.pts[s] || 0; }
+  if (BG.cur && BG.phase === 'duel') { const D = BG.cur; for (const s of [0, 1]) if (D.m.t[s] != null) st[D.m.t[s]].p += D.total[s] || 0; }
+  let best = 0; st.forEach((x, i) => { if (x.w > st[best].w || (x.w === st[best].w && x.p > st[best].p)) best = i; });
+  BG.champ = best; BG.cur = null; BG.paused = false; BG.armEnd = false; BSND.rideStop();
+  biCeremony();
 }
 function biCeremony() { BG.phase = 'ceremony'; BG.cur = null; BG.autoAt = null; BSND.fanfare(); biSyncAll(); biRender(); setTimeout(() => biConfetti(), 300); }
 function biGoOn() {
   if (!BG) return;
-  if (BG.phase === 'won') { if (BG.champ != null) return biCeremony(); BG.phase = 'bracket'; BG.autoAt = bnow() + biT(14000); biSyncAll(); biRender(); return; }
+  if (BG.phase === 'won') { if (BG.champ != null) return biCeremony(); BG.phase = 'bracket'; BG.autoAt = bnow() + biT(7000); biSyncAll(); biRender(); return; }
   if (BG.phase === 'bracket') return biStartDuel();
   if (BG.phase !== 'duel') return;
   const st = biStep(); if (!st) return;
@@ -5966,11 +6231,14 @@ setInterval(() => {
     const R = BG.cur.R, st = R.steps[R.si];
     if (st.ms && now - R.stepAt >= st.ms) return biNextStep();
     if (st.k === 'show') {
-      const k = Math.floor((now - R.stepAt) / (R.showMs + R.gap)), inItem = (now - R.stepAt) % (R.showMs + R.gap) < R.showMs;
-      const show = k < R.seq.length && inItem ? k : -1;
-      if (show !== BG.lastShown) { if (show >= 0) BSND.place(); else if (BG.lastShown >= 0) BSND.away(); BG.lastShown = show; biRenderShow(); }
+      const t = now - R.stepAt; let k = -1; for (let q = 0; q < R.starts.length; q++) if (R.starts[q] <= t) k = q;
+      if (k > BG.lastShown) { BG.lastShown = k; BSND.place(k); BSND.beat(); biSpawnBelt(R, k); }
     }
-    if (st.k === 'input' && R.deadline) { const left = Math.ceil((R.deadline - now) / 1000); if (left !== BG.lastTick && left >= 0 && left <= 10) { BG.lastTick = left; if (left <= 5) BSND.tick(); biRenderCount(); } if (now >= R.deadline) biGoOn(); }
+    if (st.k === 'input' && R.deadline) {
+      const left = Math.ceil((R.deadline - now) / 1000);
+      if (left !== BG.lastTick && left >= 0) { BG.lastTick = left; if (left <= 5) BSND.tick(); biRenderCount(); biRenderRace(); }
+      if (now >= R.deadline) biGoOn();
+    }
     if (st.k === 'reveal' && BG.autoAt && now >= BG.autoAt) biGoOn();
   } else if ((BG.phase === 'won' || BG.phase === 'bracket') && BG.autoAt && now >= BG.autoAt) biGoOn();
   const cd = document.getElementById('bi-auto'); if (cd && BG.autoAt) cd.textContent = Math.max(0, Math.ceil((BG.autoAt - now) / 1000)) + ' s';
@@ -5999,7 +6267,7 @@ function biView(pid) {
         v.inp = { n: R.slots.length, pos: R.pos, slots: S.slots, reverse: R.reverse, done: S.done, otherDone: R.input[1 - side].done,
           left: R.deadline ? Math.max(0, R.deadline - bnow()) : null };
       }
-      if (st.k === 'reveal' && R.res) v.res = { correct: R.slots, pts: R.res[side].pts, bonus: R.res[side].bonus, hits: R.res[side].correct, n: R.slots.length, other: R.res[1 - side].pts, comment: R.comment };
+      if (st.k === 'reveal' && R.res) v.res = { correct: R.slots, pts: R.res[side].pts, bonus: R.res[side].bonus, blitz: R.res[side].blitz, hits: R.res[side].correct, n: R.slots.length, other: R.res[1 - side].pts, comment: R.comment };
     }
   }
   if (BG.phase === 'won' && BG.cur) { const D = BG.cur; v.won = { names: D.m.t.map(t => BG.teams[t].name), winner: BG.teams[D.m.t[D.winner]].name, total: D.total, mine: D.m.t.includes(ti), iWon: D.m.t[D.winner] === ti }; }
@@ -6024,6 +6292,7 @@ function biRender() {
       <div class="bi-ann" id="bi-ann"></div>
       <div class="bi-hud" id="bi-hud"></div>
       <div class="bi-count" id="bi-count"></div>
+      <div class="bi-race" id="bi-race"></div>
       <div class="bi-ov" id="bi-ov"></div>
       <div class="bi-conf" id="bi-conf"></div>
       <div class="bi-pause" id="bi-pause">Kurzer Halt<small>Das Spiel ist pausiert</small></div>
@@ -6035,7 +6304,9 @@ function biRender() {
   stage.classList.toggle('fin', !!(BG.cur && BG.cur.final));
   stage.classList.toggle('paused', BG.paused);
   const R = BG.phase === 'duel' && BG.cur ? BG.cur.R : null, st = biStep();
-  stage.dataset.mood = BG.phase === 'won' || BG.phase === 'ceremony' ? 'cheer' : R && st && st.k === 'reveal' && R.res ? biMood(R) : '';
+  if (!(st && st.k === 'show')) stage.classList.remove('rush');
+  const seqOn = R && st && st.k === 'reveal' && Date.now() < (BG.revealUntil || 0);
+  if (!seqOn) stage.dataset.mood = BG.phase === 'won' || BG.phase === 'ceremony' ? 'cheer' : R && st && st.k === 'reveal' && R.res ? biMood(R) : '';
   const led0 = document.getElementById('bi-led'); led0.innerHTML = biLedHTML(); led0.style.display = BG.phase === 'duel' ? 'none' : '';
   document.getElementById('bi-hud').innerHTML = biHudHTML();
   const ov = document.getElementById('bi-ov'), oh = biOverlayHTML(); ov.innerHTML = oh; ov.className = 'bi-ov' + (oh ? ' on ' + BG.phase : '');
@@ -6049,7 +6320,7 @@ function biRender() {
   let a = '';
   if (st && st.k === 'reverse') a = biAnnHTML('Durchsage', 'Heute in umgekehrter Wagenreihung. Bitte rückwärts eingeben!');
   ann.innerHTML = a; ann.className = 'bi-ann' + (a ? ' on' : '');
-  biRenderShow(); biRenderCount();
+  biRenderShow(); biRenderCount(); biRenderRace();
 }
 // Bühne immer 16:9, 1em = 1 % der Bühnenbreite
 function biFit() {
@@ -6059,23 +6330,17 @@ function biFit() {
 }
 addEventListener('resize', () => { if (document.body.classList.contains('bi')) biFit(); });
 function biAnnHTML(title, text) { return `<div class="bi-ann-box"><div class="bi-ann-h">🔔 ${esc(title)}</div><p>${esc(text)}</p></div>`; }
-function biRenderSoft() { if (!BG) return; const h = document.getElementById('bi-hud'); if (!h) return biRender(); if (['lobby', 'teams'].includes(BG.phase)) return biRender(); h.innerHTML = biHudHTML(); }
+function biRenderSoft() { if (!BG) return; const h = document.getElementById('bi-hud'); if (!h) return biRender(); if (['lobby', 'teams'].includes(BG.phase)) return biRender(); h.innerHTML = biHudHTML(); biRenderRace(); }
 function biRenderShow() {
   const el = document.getElementById('bi-item'); if (!el || !BG) return;
   const R = BG.phase === 'duel' && BG.cur ? BG.cur.R : null, st = biStep();
-  if (!R || !st || st.k !== 'show') { el.innerHTML = ''; el.dataset.k = ''; return; }
-  const k = BG.lastShown, it = k >= 0 ? R.seq[k] : null, key = R.no + ':' + k;
-  if (el.dataset.k !== key) {
-    el.dataset.k = key;
-    el.innerHTML = it ? `<div class="bi-plate ${it.crossed ? 'crossed' : ''}"><span class="bi-pos">${it.crossed ? '✕' : it.pos}</span><div class="bi-ware">${biIcon(it.item, 210, it.crossed)}</div><div class="bi-tray"></div><span class="bi-iname">${esc(BI_NAME[it.item])}</span><span class="bi-bar"><i style="--ms:${R.showMs}ms"></i></span></div>` : '';
-    const stage = document.getElementById('bi-stage');
-    if (it && stage) { stage.classList.remove('serve'); void stage.offsetWidth; stage.classList.add('serve'); }
-  }
+  if (!R || !st || st.k !== 'show') el.innerHTML = '';
 }
 function biRenderCount() {
   const el = document.getElementById('bi-count'); if (!el || !BG) return;
   const R = BG.phase === 'duel' && BG.cur ? BG.cur.R : null, st = biStep();
-  if (R && st && st.k === 'input' && R.deadline) { const left = Math.max(0, Math.ceil((R.deadline - bnow()) / 1000)); el.innerHTML = `<b>${left}</b><span>${left === 1 ? 'Sekunde' : 'Sekunden'} für ${esc(BG.teams[BG.cur.m.t[1 - R.first]].name)}</span>`; el.className = 'bi-count on'; }
+  const leftS = R && R.deadline ? Math.max(0, Math.ceil((R.deadline - bnow()) / 1000)) : 0;
+  if (R && st && st.k === 'input' && R.deadline && (R.first != null || leftS <= 10)) { const who = R.first != null ? ` für ${esc(BG.teams[BG.cur.m.t[1 - R.first]].name)}` : ''; el.innerHTML = `<b>${leftS}</b><span>${leftS === 1 ? 'Sekunde' : 'Sekunden'}${who}</span>`; el.className = 'bi-count on' + (leftS <= 5 ? ' hot' : ''); }
   else { el.className = 'bi-count'; el.innerHTML = ''; }
 }
 function biLedHTML() {
@@ -6107,6 +6372,7 @@ function biCtrlHTML() {
   let h = '';
   if (['duel', 'won', 'bracket'].includes(BG.phase)) h += b('bipause', BG.paused ? '▶ Weiterfahren' : '❚❚ Pause');
   if (BG.phase === 'duel') { const st = biStep(); if (st && st.k === 'reveal') h += b('binext', 'Weiter ▶'); else if (st && st.k === 'input') h += b('binext', 'Eingabe beenden'); }
+  if (['duel', 'won', 'bracket'].includes(BG.phase)) h += b('bieval', BG.armEnd ? 'Wirklich auswerten?' : '🏁 Jetzt auswerten', BG.armEnd ? 'arm' : '');
   if (BG.phase !== 'lobby') h += b('birestart', BG.armRestart ? 'Wirklich neu starten?' : '↺ Neustart', BG.armRestart ? 'arm' : '');
   h += b('bihome', BG.armHome ? 'Wirklich zur Auswahl?' : '◀ Spielauswahl', BG.armHome ? 'arm' : '');
   h += b('bisound', SND.on ? '🔊' : '🔇');
@@ -6126,7 +6392,7 @@ function biOverlayHTML() {
     return `<div class="bi-card wide board"><div class="bi-head">${biLogo(56)}<div><h1>Bistro Memory</h1></div></div>
       <div class="bi-cols"><div><h3>An Bord: ${on}</h3><div class="bi-plist">${ps.map(p => `<span class="bi-chip ${p.online ? '' : 'off'}">${esc(p.name)}${p.bot ? ' 🤖' : ''}</span>`).join('') || '<p class="bi-hint">Noch niemand da.</p>'}</div>
           ${BG.msg ? `<p class="bi-warn">${esc(BG.msg)}</p>` : ''}</div>
-        <div><h3>So geht's</h3><ul class="bi-rules"><li>Artikel merken – je 5 Sekunden.</li><li>Zu zweit am Handy bestellen.</li><li>Erstes Team fertig: 10 Sekunden für das andere.</li><li>Auf Durchsagen achten!</li></ul></div></div>
+        <div><h3>So geht's</h3><ul class="bi-rules"><li>Artikel merken – das Band wird immer schneller.</li><li>Zu zweit am Handy bestellen.</li><li>Erstes Team fertig: 6 Sekunden für das andere.</li><li>Alles richtig in halber Zeit: ⚡ Blitz-Bonus.</li></ul></div></div>
       <div class="bi-actions"><button class="bi-btn prim" data-act="bidraw" ${on >= 4 ? '' : 'disabled'}>Teams auslosen</button></div></div>`;
   }
   if (P === 'teams') {
@@ -6167,11 +6433,11 @@ function biRevealHTML(D, R) {
     const S = R.input[side], r = R.res[side];
     const cells = S.slots.map((it, s) => {
       const ok = it && it === R.slots[s];
-      return `<div class="bi-slot ${ok ? 'hit' : 'miss'}">${ok ? '<b>✓</b>' : `<b>✕</b>${it ? `<span class="bi-wr">${biIcon(it, 34)}</span>` : ''}`}</div>`;
+      return `<div class="bi-slot ${ok ? 'hit' : 'miss'}" style="--i:${s}">${ok ? '<b>✓</b>' : `<b>✕</b>${it ? `<span class="bi-wr">${biIcon(it, 34)}</span>` : ''}`}</div>`;
     }).join('');
-    return `<div class="bi-rrow"><div class="bi-rl s${side}">${esc(BG.teams[D.m.t[side]].name)}</div>${cells}<div class="bi-rpt s${side}">${biFmt(r.pts)}${r.bonus ? '<i>+1</i>' : ''}</div></div>`;
+    return `<div class="bi-rrow"><div class="bi-rl s${side}">${esc(BG.teams[D.m.t[side]].name)}</div>${cells}<div class="bi-rpt s${side}"><span>${biFmt(r.pts)}</span><div class="bi-bn">${r.bonus ? '<i>+1</i>' : ''}${r.blitz ? '<i class="bz">⚡ +0,5</i>' : ''}</div></div></div>`;
   };
-  return `<div class="bi-card reveal">
+  return `<div class="bi-card reveal" style="--n:${R.slots.length}">
     ${head}${teamRow(0)}${teamRow(1)}
     <p class="bi-stand"><b>${biFmt(D.total[0])}</b> : <b>${biFmt(D.total[1])}</b>${D.no >= 2 && D.total[0] === D.total[1] ? ' · Stechen!' : ''}</p>
     <div class="bi-actions"><button class="bi-btn prim" data-act="binext">Weiter</button>${biAutoHTML()}</div></div>`;
@@ -6240,7 +6506,7 @@ function bpStatusHTML(v, noLounge) {
 }
 function bpRevealHTML(v) {
   const r = v.res, inp = v.inp;
-  return `<div class="bp-card center res ${r.pts >= r.other ? 'up' : 'down'}"><p class="bp-dim">Eure Runde</p><p class="bp-pts">${biFmt(r.pts)} <small>${r.pts === 1 ? 'Punkt' : 'Punkte'}</small></p><p>${r.hits} von ${r.n} richtig${r.bonus ? ' · +1 Bonus' : ''}</p><p class="bp-dim">Gegner: ${biPts(r.other)}</p></div>
+  return `<div class="bp-card center res ${r.pts >= r.other ? 'up' : 'down'}"><p class="bp-dim">Eure Runde</p><p class="bp-pts">${biFmt(r.pts)} <small>${r.pts === 1 ? 'Punkt' : 'Punkte'}</small></p><p>${r.hits} von ${r.n} richtig${r.bonus ? ' · +1 Bonus' : ''}${r.blitz ? ' · ⚡ +0,5 Blitz' : ''}</p><p class="bp-dim">Gegner: ${biPts(r.other)}</p></div>
     <div class="bp-card"><div class="bp-bar res ${inp.n > 5 ? 'two' : ''}" style="--per:${inp.n > 5 ? Math.ceil(inp.n / 2) : inp.n}">${inp.slots.map((it, s) => { const ok = it === r.correct[s]; return `<div class="bp-slot ${ok ? 'hit' : 'miss'}"><small>${inp.pos[s]}</small><b>${ok ? '✓' : '✕'}</b>${ok ? '' : `<span class="bp-right">${biIcon(r.correct[s], 26)}</span>`}</div>`; }).join('')}</div></div>`;
 }
 function bpInputRender(head) {
@@ -6320,7 +6586,7 @@ function btScene(name) {
   if (name === 'won') {
     const m = biNextMatch(); if (!m) return;
     BG.cur = { m, no: 3, total: [7.5, 5], log: [], R: null, final: m.name === 'Finale' };
-    m.pts = [7.5, 5]; biAdvance(m, 0); BG.cur.winner = 0; BG.phase = 'won'; BG.autoAt = bnow() + biT(10000);
+    m.pts = [7.5, 5]; biAdvance(m, 0); BG.cur.winner = 0; BG.phase = 'won'; BG.autoAt = bnow() + biT(5000);
     BSND.fanfare(); biSyncAll(); return biRender();
   }
   const eggs = { reverse: { rule: 'reverse' } };
@@ -6356,7 +6622,7 @@ if (typeof TEST !== 'undefined' && TEST && TEST.role === 'host') {
     const ctl = pid => BG.players[pid] && (BT.auto === 'all' || BG.players[pid].bot);
     const full = side => { const T = BG.teams[D.m.t[side]]; return ctl(T.a) && ctl(T.b); };
     const both = full(0) && full(1);
-    if (both && R.input[P.fast].done && !P.slowFrom) P.slowFrom = now + 3000 + biRand(2500);
+    if (both && R.input[P.fast].done && !P.slowFrom) P.slowFrom = now + 600 + biRand(1500);
     for (const side of [0, 1]) {
       const S = R.input[side]; if (S.done) continue;
       const T = BG.teams[D.m.t[side]], cA = ctl(T.a), cB = ctl(T.b); if (!cA && !cB) continue;
@@ -6383,6 +6649,524 @@ if (typeof TEST !== 'undefined' && TEST && TEST.role === 'host') {
     if (BG) { const st = biStep(); s = { game: true, phase: BG.phase, step: st ? st.k : '', fin: !!(BG.cur && BG.cur.final), round: BG.cur ? BG.cur.m.name : '', real: btReal().length, bots: btBots().length, teams: BG.teams.length, paused: BG.paused, auto: BT.auto, tempo: BT.tempo }; }
     const j = JSON.stringify(s); if (j !== btLast) { btLast = j; window.parent.postMessage({ __hgq: 1, k: 'btstate', s }, '*'); }
   }, 400);
+}
+
+// ====================== TABU ACU: 100 Zeichenwörter ======================
+// Format je Zeile: 'Wort|Alternative|Alternative' – die erste Schreibweise wird gezeigt, alle zählen als richtig.
+const TB_CATS = { sport: 'Sport', natur: 'Natur', essen: 'Essen', kultur: 'Kultur', promis: 'Promis', pop: 'Popkultur' };
+const TB_WORDS_RAW = {
+  sport: ['Fußball|Fussball', 'Tennis', 'Basketball', 'Boxen|Boxer|Boxkampf', 'Schwimmen|Schwimmer', 'Skifahren|Ski|Skifahrer', 'Golf', 'Radfahren|Fahrrad|Radfahrer|Rad',
+    'Bogenschießen|Bogen|Bogenschütze', 'Angeln|Angler', 'Surfen|Surfer|Surfbrett', 'Eishockey', 'Reiten|Reiter', 'Kegeln|Bowling', 'Tischtennis', 'Trampolin|Trampoline', 'Skateboard|Skaten'],
+  natur: ['Sonnenblume', 'Kaktus', 'Regenbogen', 'Vulkan', 'Wasserfall', 'Pilz|Fliegenpilz', 'Schmetterling', 'Elefant|Elephant', 'Giraffe', 'Pinguin', 'Schnecke', 'Eule',
+    'Krokodil', 'Tannenbaum|Weihnachtsbaum|Tanne', 'Blitz|Gewitter', 'Palme|Palmen', 'Hai|Haifisch'],
+  essen: ['Pizza', 'Hamburger|Burger|Cheeseburger', 'Spaghetti|Nudeln|Pasta', 'Eis|Eiscreme|Speiseeis', 'Banane', 'Ananas', 'Brezel|Breze|Brezn', 'Erdbeere', 'Spiegelei|Ei',
+    'Brokkoli', 'Karotte|Möhre|Mohrrübe', 'Croissant|Hörnchen', 'Torte|Kuchen', 'Popcorn', 'Wassermelone|Melone', 'Hotdog|Hot Dog', 'Käse'],
+  kultur: ['Eiffelturm', 'Brandenburger Tor', 'Pyramide|Pyramiden', 'Schiefer Turm|Schiefer Turm von Pisa|Turm von Pisa', 'Freiheitsstatue|Statue of Liberty', 'Kölner Dom|Dom',
+    'Windmühle', 'Geige|Violine', 'Gitarre', 'Klavier|Piano', 'Trommel|Schlagzeug', 'Theatermaske|Maske', 'Mona Lisa|Monalisa', 'Schloss', 'Fernsehturm', 'Mikrofon|Mikro', 'Maßkrug|Bierkrug|Masskrug|Krug'],
+  promis: ['Einstein|Albert Einstein', 'Napoleon|Napoleon Bonaparte', 'Charlie Chaplin|Chaplin', 'Elvis|Elvis Presley', 'Angela Merkel|Merkel', 'Mozart|Wolfgang Amadeus Mozart',
+    'Kleopatra|Cleopatra', 'Freddie Mercury|Mercury', 'Marilyn Monroe|Monroe', 'Frida Kahlo|Kahlo', 'Michael Jackson', 'Dalai Lama', 'Königin Elisabeth|Queen Elizabeth|Queen',
+    'Donald Trump|Trump', 'Karl Lagerfeld|Lagerfeld', 'Beethoven|Ludwig van Beethoven'],
+  pop: ['Batman', 'Spiderman|Spider-Man|Spider Man', 'Darth Vader|Vader', 'Pac-Man|Pacman', 'Super Mario|Mario', 'Harry Potter|Potter', 'Pikachu', 'Minion|Minions', 'Shrek',
+    'Homer Simpson|Homer', 'Mickey Maus|Micky Maus|Mickey Mouse', 'Godzilla', 'King Kong|Kong', 'SpongeBob|Spongebob Schwammkopf|Schwammkopf', 'Yoda', 'Asterix|Asterix und Obelix'],
+};
+const TB_WORDS = [];
+for (const [cat, list] of Object.entries(TB_WORDS_RAW)) for (const s of list) { const a = s.split('|'); TB_WORDS.push({ w: a[0], alts: a, cat }); }
+
+// ====================== TABU ACU: Zeichnen & Raten ======================
+// Fernseher = Spielleiter. Einer malt auf dem Handy, alle anderen raten auf dem Handy. Der Fernseher zeigt die Zeichnung live.
+const TB_LIMIT = 60000, TB_INTRO = 3600, TB_REVEAL = 9000, TB_PER = 2; // 60 s, jeder malt 2 Mal
+const TB_COLORS = ['#1a1a1a', '#e63946', '#ff8c1a', '#ffd400', '#2dc653', '#1d8cf8', '#8e44ad', '#8b5a2b', '#ffffff'];
+const TB_SIZES = [5, 11, 22];
+let TG = null;
+const tbConns = new Map();
+
+// ---------- Klänge ----------
+const TSND = (() => {
+  let ctx = null;
+  const ac = () => { if (!SND.on) return null; try { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch { return null; } return ctx; };
+  function tone(f, at = 0, dur = 0.2, vol = 0.05, type = 'square') {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  return {
+    pop() { tone(660, 0, 0.1, 0.05, 'triangle'); tone(990, 0.07, 0.14, 0.04, 'triangle'); },
+    guess() { tone(520, 0, 0.07, 0.03, 'triangle'); },
+    near() { tone(740, 0, 0.1, 0.04, 'triangle'); tone(740, 0.12, 0.1, 0.04, 'triangle'); },
+    right() { tone(523, 0, 0.14, 0.05); tone(659, 0.1, 0.14, 0.05); tone(784, 0.2, 0.14, 0.05); tone(1047, 0.3, 0.3, 0.05); },
+    buzz() { tone(150, 0, 0.5, 0.06, 'sawtooth'); tone(110, 0.1, 0.5, 0.05, 'sawtooth'); },
+    go() { tone(880, 0, 0.12, 0.05); tone(1320, 0.12, 0.25, 0.05); },
+    tick() { tone(1200, 0, 0.04, 0.03); },
+    fanfare() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.13, 0.22, 0.055)); },
+  };
+})();
+
+// ---------- Raten: Vergleich ----------
+function tbNorm(s) {
+  return String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+}
+function tbLev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function tbMatch(txt, word) {
+  const g = tbNorm(txt); if (!g) return { ok: false, near: false };
+  let near = false;
+  for (const a of word.alts) {
+    const n = tbNorm(a); if (!n) continue;
+    if (g === n) return { ok: true, near: false };
+    const d = tbLev(g, n);
+    if (n.length >= 6 && d <= 1) return { ok: true, near: false };
+    if (n.length >= 5 && d <= 2) near = true;
+  }
+  return { ok: false, near };
+}
+const tbShape = w => w.split(' ').map(s => s.replace(/[^A-Za-zÄÖÜäöüß]/g, '').length).filter(Boolean);
+function tbShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// ---------- Logo / Farbfelder (eigene Gestaltung, nur vom Farbschema der Schachtel inspiriert) ----------
+const tbLogo = () => `<div class="tb-logo"><b>TABU</b><i>ACU</i></div>`;
+const tbBlocks = () => `<div class="tb-blocks"><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+function tbHeroHTML() {
+  return `<div class="tb-hero">${tbBlocks()}<div class="tb-hero-in">${tbLogo()}<p class="tb-claim">WER MALT, DER GEWINNT!</p></div><div class="tb-hero-doodles"><span>✎</span><span>?!</span><span>★</span></div></div>`;
+}
+function tbPosterHTML() { return `<div class="poster-tabu">${tbBlocks()}${tbLogo()}</div>`; }
+
+// ====================== FERNSEHER ======================
+function tbNewGame() {
+  if (stageRef) { stageRef.stop(); stageRef = null; }
+  tbStopBots();
+  TG = { code: SES.code, players: {}, order: [], phase: 'lobby', queue: [], ri: -1, roundNo: 0, total: 0, cur: null, deck: [], autoAt: null, armEnd: false, created: Date.now() };
+  tbConns.clear(); tbRender(); TSND.pop();
+}
+const tbPlayers = () => TG.order.map(pid => TG.players[pid]);
+const tbActive = () => tbPlayers().filter(p => p.online || p.bot);
+function tbRanking() { return tbPlayers().slice().sort((a, b) => b.score - a.score || b.g - a.g || b.d - a.d || a.name.localeCompare(b.name)); }
+function tbClosed(conn) { const pid = conn._pid; if (pid && tbConns.get(pid) === conn) { tbConns.delete(pid); if (TG && TG.players[pid]) TG.players[pid].online = false; tbSoft(); } }
+function tbAddPlayer(pid, name, extra) {
+  let n = cleanName(name), i = 2; const base = n;
+  while (tbPlayers().some(x => x.name.toLowerCase() === n.toLowerCase())) n = base.slice(0, 13) + ' ' + i++;
+  const p = TG.players[pid] = Object.assign({ pid, name: n, score: 0, g: 0, d: 0, drew: 0, hits: 0, allHits: 0, online: false, joinedAt: Date.now() }, extra || {});
+  TG.order.push(pid); return p;
+}
+function tbHostMsg(conn, m) {
+  if (!m || typeof m !== 'object' || !TG) return;
+  if (m.t === 'hello') {
+    const pid = String(m.pid || '').slice(0, 40); if (!pid) return;
+    let p = TG.players[pid];
+    if (!p) { p = tbAddPlayer(pid, m.name); if (!m.quiet) TSND.pop(); }
+    const old = tbConns.get(pid); if (old && old !== conn) { old._pid = null; try { old.close(); } catch {} }
+    tbConns.set(pid, conn); conn._pid = pid; p.online = true;
+    send(conn, { t: 'welcome', name: p.name });
+    tbSync(pid); tbSoft();
+    return;
+  }
+  const pid = conn._pid, p = pid && TG.players[pid], c = TG.cur;
+  if (!p) return;
+  if (TG.phase === 'draw' && c && !c.ended) {
+    if (m.t === 'seg' && c.drawer === pid) return tbSeg(c, m);
+    if (m.t === 'undo' && c.drawer === pid) { c.strokes.pop(); return tbRedraw(); }
+    if (m.t === 'clear' && c.drawer === pid) { c.strokes = []; return tbRedraw(); }
+    if (m.t === 'guess' && c.drawer !== pid) return tbGuess(pid, m.txt);
+  }
+}
+// ---------- Zeichnung empfangen ----------
+function tbSeg(c, m) {
+  const sid = String(m.sid || '').slice(0, 12); if (!sid || !Array.isArray(m.pts)) return;
+  let st = null; for (let i = c.strokes.length - 1; i >= 0 && i >= c.strokes.length - 3; i--) if (c.strokes[i].sid === sid) { st = c.strokes[i]; break; }
+  if (!st) {
+    st = { sid, c: TB_COLORS.includes(m.c) ? m.c : '#1a1a1a', w: Math.min(40, Math.max(2, Number(m.w) || 8)), pts: [] };
+    c.strokes.push(st); if (c.strokes.length > 400) c.strokes.shift();
+  }
+  const from = st.pts.length;
+  for (const q of m.pts.slice(0, 300)) {
+    if (!Array.isArray(q) || st.pts.length >= 3000) break;
+    const x = Math.min(1, Math.max(0, +q[0])), y = Math.min(1, Math.max(0, +q[1])); if (isFinite(x) && isFinite(y)) st.pts.push([x, y]);
+  }
+  const cv = document.getElementById('tb-cv');
+  if (cv && st.pts.length > from) tbDrawStroke(cv.getContext('2d'), cv.width, cv.height, st, from);
+}
+function tbDrawStroke(ctx, W, H, st, from = 0) {
+  const pts = st.pts; if (!pts.length) return;
+  ctx.strokeStyle = st.c; ctx.fillStyle = st.c; ctx.lineWidth = st.w / 1000 * W; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (pts.length === 1) { ctx.beginPath(); ctx.arc(pts[0][0] * W, pts[0][1] * H, ctx.lineWidth / 2, 0, 7); ctx.fill(); return; }
+  ctx.beginPath(); const s = Math.max(0, from - 1); ctx.moveTo(pts[s][0] * W, pts[s][1] * H);
+  for (let i = s + 1; i < pts.length; i++) ctx.lineTo(pts[i][0] * W, pts[i][1] * H);
+  ctx.stroke();
+}
+function tbRedraw() {
+  const cv = document.getElementById('tb-cv'); if (!cv || !TG || !TG.cur) return;
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (const st of TG.cur.strokes) tbDrawStroke(ctx, cv.width, cv.height, st);
+}
+// ---------- Raten ----------
+function tbGuess(pid, raw) {
+  const c = TG.cur, p = TG.players[pid]; if (!c || c.ended || c.solved[pid]) return;
+  const txt = String(raw || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40); if (!txt) return;
+  const now = Date.now(), last = c.lastGuess[pid] || 0; if (now - last < 250) return; c.lastGuess[pid] = now;
+  const r = tbMatch(txt, c.word), conn = tbConns.get(pid);
+  if (r.ok) {
+    const rem = Math.max(0, c.endAt - now), pts = 5 + Math.round(5 * rem / TB_LIMIT);
+    c.solved[pid] = { pts, at: now - c.startAt };
+    c.feed.unshift({ pid, ok: true, pts }); TSND.right();
+    if (conn) send(conn, { t: 'gr', ok: true, pts });
+    tbSync(pid);
+    if (c.guessers.every(x => c.solved[x])) { c.allAt = now; setTimeout(() => { if (TG && TG.cur === c && !c.ended) tbEndRound(); }, 1400); }
+  } else {
+    c.feed.unshift({ pid, txt, near: r.near }); if (r.near) TSND.near(); else TSND.guess();
+    if (conn) send(conn, { t: 'gr', ok: false, txt, near: r.near });
+  }
+  if (c.feed.length > 30) c.feed.length = 30;
+  tbSoft();
+}
+// ---------- Ablauf ----------
+function tbStart() {
+  if (!TG || TG.phase !== 'lobby') return;
+  const act = tbActive(); if (act.length < 2) return;
+  for (const p of tbPlayers()) { p.score = 0; p.g = 0; p.d = 0; p.drew = 0; p.hits = 0; p.allHits = 0; }
+  const ids = act.map(p => p.pid); let q = [];
+  for (let r = 0; r < TB_PER; r++) {
+    let blk = tbShuffle(ids);
+    if (q.length && blk.length > 1 && blk[0] === q[q.length - 1].pid) blk.push(blk.shift());
+    q = q.concat(blk.map(pid => ({ pid, tries: 0 })));
+  }
+  TG.queue = q; TG.total = q.length; TG.ri = -1; TG.roundNo = 0; TG.deck = tbShuffle(TB_WORDS);
+  TSND.go(); tbNextRound();
+}
+function tbNextRound() {
+  if (!TG) return;
+  tbStopBots();
+  let item = null;
+  while (true) {
+    TG.ri++; if (TG.ri >= TG.queue.length) return tbFinish();
+    item = TG.queue[TG.ri]; const p = TG.players[item.pid];
+    if (p && (p.online || p.bot)) break;
+    if (!item.tries) { item.tries = 1; TG.queue.push(item); }
+  }
+  if (!TG.deck.length) TG.deck = tbShuffle(TB_WORDS);
+  const word = TG.deck.pop(); TG.roundNo++;
+  const guessers = tbActive().map(p => p.pid).filter(x => x !== item.pid);
+  TG.cur = { drawer: item.pid, word, strokes: [], feed: [], solved: {}, guessers, lastGuess: {}, startAt: 0, endAt: 0, ended: false, res: null };
+  TG.phase = 'intro'; TG.autoAt = Date.now() + TB_INTRO; TG.armEnd = false;
+  tbSyncAll(); tbRender(); TSND.go();
+}
+function tbBegin() {
+  const c = TG.cur; c.startAt = Date.now(); c.endAt = c.startAt + TB_LIMIT;
+  TG.phase = 'draw'; TG.autoAt = null; tbSyncAll(); tbRender(); TSND.pop(); tbStartBots();
+}
+function tbScoreRound() {
+  const c = TG.cur; if (!c || c.ended) return; c.ended = true; tbStopBots();
+  const ids = Object.keys(c.solved), n = ids.length, G = c.guessers.length, all = G > 0 && n === G;
+  for (const pid of ids) { const p = TG.players[pid]; if (p) { p.score += c.solved[pid].pts; p.g += c.solved[pid].pts; p.hits++; } }
+  const dp = TG.players[c.drawer], dpts = n ? Math.round(10 * n / G) + (all ? 5 : 0) : 0;
+  if (dp) { dp.score += dpts; dp.d += dpts; dp.drew++; if (all) dp.allHits++; }
+  c.res = { dpts, all, n, G };
+}
+function tbEndRound() {
+  if (!TG || !TG.cur || TG.cur.ended) return;
+  tbScoreRound();
+  TG.phase = 'reveal'; TG.autoAt = Date.now() + TB_REVEAL;
+  if (TG.cur.res.n) TSND.fanfare(); else TSND.buzz();
+  tbSyncAll(); tbRender();
+}
+function tbFinish() {
+  if (!TG) return;
+  if (TG.cur && !TG.cur.ended) tbScoreRound();
+  tbStopBots(); TG.phase = 'final'; TG.autoAt = null; TG.armEnd = false;
+  tbSyncAll(); tbRender(); TSND.fanfare(); try { CONF.burst(7000); } catch {}
+}
+function tbEvaluateNow() { if (TG && TG.phase !== 'lobby' && TG.phase !== 'final') tbFinish(); }
+function tbNext() { if (TG && TG.phase === 'reveal') tbNextRound(); }
+function tbLeave() { tbStopBots(); TG = null; tbConns.clear(); sesEndGame(); renderLanding(); }
+setInterval(() => {
+  if (!TG) return; const now = Date.now();
+  if (TG.phase === 'intro' && now >= TG.autoAt) tbBegin();
+  else if (TG.phase === 'draw' && TG.cur) {
+    const c = TG.cur, left = Math.max(0, c.endAt - now);
+    const el = document.getElementById('tb-clock'), bar = document.getElementById('tb-bar');
+    if (el) { el.textContent = Math.ceil(left / 1000); el.classList.toggle('hot', left <= 10000); }
+    if (bar) { bar.style.width = (left / TB_LIMIT * 100) + '%'; bar.classList.toggle('hot', left <= 10000); }
+    if (left > 0 && left <= 5000 && Math.ceil(left / 1000) !== c.lastTick) { c.lastTick = Math.ceil(left / 1000); TSND.tick(); }
+    if (left <= 0) tbEndRound();
+  } else if (TG.phase === 'reveal' && TG.autoAt) {
+    const left = Math.max(0, TG.autoAt - now), el = document.getElementById('tb-auto'); if (el) el.textContent = Math.ceil(left / 1000);
+    if (left <= 0) tbNext();
+  }
+}, 200);
+
+// ---------- Sync zu den Handys ----------
+function tbTitles() {
+  const ps = tbPlayers(), out = { g: [], d: [] };
+  const mg = Math.max(0, ...ps.map(p => p.g)), md = Math.max(0, ...ps.map(p => p.d));
+  if (mg > 0) out.g = ps.filter(p => p.g === mg).map(p => p.pid);
+  if (md > 0) out.d = ps.filter(p => p.d === md).map(p => p.pid);
+  return out;
+}
+function tbView(pid) {
+  const p = TG.players[pid], c = TG.cur, v = { t: 'view', phase: TG.phase, me: p.name, score: p.score, n: TG.order.length };
+  if (c && ['intro', 'draw', 'reveal'].includes(TG.phase)) {
+    v.round = TG.roundNo; v.total = TG.total; v.drawer = TG.players[c.drawer].name; v.isDrawer = c.drawer === pid;
+    v.cat = TB_CATS[c.word.cat]; v.shape = tbShape(c.word.w);
+    if (v.isDrawer || TG.phase === 'reveal') v.word = c.word.w;
+    if (TG.phase === 'draw') v.left = Math.max(0, c.endAt - Date.now());
+    v.solved = c.solved[pid] ? c.solved[pid].pts : 0;
+    if (TG.phase === 'reveal') v.res = { dpts: c.res.dpts, all: c.res.all, n: c.res.n, G: c.res.G, mine: v.isDrawer ? c.res.dpts : v.solved };
+  }
+  if (TG.phase === 'final') {
+    const rk = tbRanking(), tt = tbTitles();
+    v.fin = { rank: rk.findIndex(x => x.pid === pid) + 1, score: p.score, bestG: tt.g.includes(pid), bestD: tt.d.includes(pid), allHits: p.allHits,
+      podium: rk.slice(0, 3).map(x => ({ name: x.name, score: x.score })) };
+  }
+  return v;
+}
+function tbSync(pid) { const conn = tbConns.get(pid); if (conn && TG.players[pid]) send(conn, tbView(pid)); }
+function tbSyncAll() { for (const pid of tbConns.keys()) tbSync(pid); }
+
+// ---------- Bots (nur Testversion) ----------
+function tbAddBots() {
+  if (!TG || TG.phase !== 'lobby') return;
+  const names = ['Bot Anna', 'Bot Ben', 'Bot Cleo', 'Bot Dirk'].filter(n => !tbPlayers().some(p => p.name === n));
+  for (const n of names.slice(0, 3)) { const p = tbAddPlayer('bot-' + n, n, { bot: true }); p.online = true; }
+  tbRender();
+}
+function tbStopBots() { if (TG && TG.cur && TG.cur.timers) { TG.cur.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); TG.cur.timers = []; } }
+function tbStartBots() {
+  const c = TG.cur; c.timers = [];
+  const dp = TG.players[c.drawer];
+  if (dp && dp.bot) {
+    let k = 0; const cx = 0.5, cy = 0.5;
+    const iv = setInterval(() => {
+      if (!TG || TG.cur !== c || c.ended) return clearInterval(iv);
+      const sid = 'b' + (k++), pts = [], r = 0.12 + (k % 4) * 0.06;
+      for (let a = 0; a <= 6.4; a += 0.4) pts.push([cx + Math.cos(a + k) * r * 0.75, cy + Math.sin(a + k) * r]);
+      tbSeg(c, { sid, c: TB_COLORS[1 + k % 6], w: 11, pts });
+      if (k > 14) clearInterval(iv);
+    }, 500); c.timers.push(iv);
+  }
+  for (const pid of c.guessers) {
+    const p = TG.players[pid]; if (!p || !p.bot) continue;
+    const t1 = setTimeout(() => { if (TG && TG.cur === c && !c.ended) tbGuess(pid, ['Haus', 'Auto', 'Hund', 'Baum'][Math.floor(Math.random() * 4)]); }, 3000 + Math.random() * 6000);
+    const t2 = setTimeout(() => { if (TG && TG.cur === c && !c.ended) tbGuess(pid, c.word.w); }, 8000 + Math.random() * 30000);
+    c.timers.push(t1, t2);
+  }
+}
+
+// ---------- Fernseher-Ansichten ----------
+function tbSoft() {
+  if (!TG) return;
+  if (TG.phase === 'lobby') return tbRender();
+  const f = document.getElementById('tb-feed'); if (f) f.innerHTML = tbFeedHTML();
+  const s = document.getElementById('tb-score'); if (s) s.innerHTML = tbScoreHTML();
+}
+function tbRender() {
+  document.body.className = 'tbg';
+  if (!TG) return renderLanding();
+  let h = '';
+  if (TG.phase === 'lobby') h = tbLobbyHTML();
+  else if (TG.phase === 'intro') h = tbIntroHTML();
+  else if (TG.phase === 'draw' || TG.phase === 'reveal') h = tbPlayHTML();
+  else h = tbFinalHTML();
+  $app.innerHTML = tbBlocks() + `<div class="tb-main">${h}</div>`;
+  if (TG.phase === 'draw' || TG.phase === 'reveal') tbRedraw();
+}
+const tbDash = shape => shape.map(n => `<span class="tb-w">${'<i></i>'.repeat(n)}</span>`).join('');
+function tbLobbyHTML() {
+  const ps = tbPlayers(), act = tbActive().length, rounds = act * TB_PER;
+  return `<div class="tb-lobby"><div class="tb-l-left">${tbLogo()}
+      <ul class="tb-rules">
+        <li>Eine Person malt auf dem Handy – <b>alle anderen raten</b> und tippen ihre Wörter.</li>
+        <li><b>60 Sekunden</b> pro Bild. Raten, so oft ihr wollt.</li>
+        <li>Schneller erraten = <b>mehr Punkte</b>. Nicht erraten: keine Punkte für alle.</li>
+        <li>Jeder malt <b>${TB_PER} Mal</b> – bei ${act} Spielern sind das ${rounds} Runden.</li>
+        <li>Am Ende: Top 3, bester Rater und bester Zeichner.</li>
+      </ul></div>
+    <div class="tb-l-right"><div class="tb-card"><h3>Im Spiel (${ps.length})</h3>
+      <div class="tb-roster">${ps.map(p => `<div class="tb-pl ${p.online || p.bot ? '' : 'off'}">${profileHTML(p, 44)}<span>${esc(p.name)}</span></div>`).join('') || '<p class="tb-dim">Noch niemand eingeloggt.</p>'}</div>
+      <button class="tb-btn go ${act >= 2 ? 'pulse' : ''}" data-act="tbstart" ${act >= 2 ? '' : 'disabled'}>${act >= 2 ? '▶ Spiel starten' : 'Mindestens 2 Spieler'}</button>
+      <div class="tb-row">${TEST ? '<button class="tb-btn ghost" data-act="tbbots">+ Test-Spieler</button>' : ''}<button class="tb-btn ghost" data-act="tbhome">◀ Spielauswahl</button><button class="tb-btn ghost" data-act="fs">⛶ Vollbild</button></div></div></div></div>`;
+}
+function tbIntroHTML() {
+  const c = TG.cur, d = TG.players[c.drawer];
+  return `<div class="tb-intro"><div class="tb-rn">Runde ${TG.roundNo} von ${TG.total}</div>
+    <div class="tb-who">${profileHTML(d, 120)}<h1>${esc(d.name)}</h1></div><p class="tb-malt">malt!</p>
+    <div class="tb-chip">${TB_CATS[c.word.cat]}</div><div class="tb-clue">${tbDash(tbShape(c.word.w))}</div>
+    <p class="tb-dim">Alle anderen: Handy bereit – gleich geht’s los.</p></div>`;
+}
+function tbFeedHTML() {
+  const c = TG.cur; if (!c) return '';
+  return c.feed.slice(0, 9).map(f => {
+    const p = TG.players[f.pid]; if (!p) return '';
+    return f.ok ? `<li class="ok"><b>✓ ${esc(p.name)}</b> hat’s erraten! <em>+${f.pts}</em></li>`
+      : `<li class="${f.near ? 'near' : ''}"><b>${esc(p.name)}</b> ${esc(f.txt)}${f.near ? ' 🔥' : ''}</li>`;
+  }).join('') || '<li class="empty">Noch kein Tipp …</li>';
+}
+function tbScoreHTML() {
+  const c = TG.cur;
+  return tbRanking().map((p, i) => `<li class="${p.online || p.bot ? '' : 'off'} ${c && c.solved[p.pid] ? 'solved' : ''} ${c && c.drawer === p.pid ? 'drawer' : ''}"><span class="nm">${c && c.drawer === p.pid ? '✎ ' : c && c.solved[p.pid] ? '✓ ' : ''}${esc(p.name)}</span><b>${p.score}</b></li>`).join('');
+}
+function tbPlayHTML() {
+  const c = TG.cur, d = TG.players[c.drawer], rev = TG.phase === 'reveal';
+  let over = '';
+  if (rev) {
+    const sol = Object.keys(c.solved).map(pid => `<span class="tb-sv">${esc(TG.players[pid].name)} <em>+${c.solved[pid].pts}</em></span>`).join('');
+    over = `<div class="tb-over"><small>Gesucht war</small><h2>${esc(c.word.w)}</h2>
+      ${c.res.n ? `<div class="tb-svs">${sol}</div><p class="tb-dr">${esc(d.name)} bekommt <b>+${c.res.dpts}</b>${c.res.all ? ' · ⭐ Alle haben’s erkannt!' : ''}</p>` : '<p class="tb-none">Keiner hat’s erraten – keine Punkte.</p>'}
+      <button class="tb-btn go" data-act="tbnext">Weiter ▶ <span id="tb-auto">${Math.ceil(Math.max(0, TG.autoAt - Date.now()) / 1000)}</span></button></div>`;
+  }
+  return `<div class="tb-play"><div class="tb-bar-top"><span class="tb-rn">Runde ${TG.roundNo} / ${TG.total}</span>
+      <span class="tb-pill">${profileHTML(d, 34)}<b>${esc(d.name)}</b> malt</span><span class="tb-chip">${TB_CATS[c.word.cat]}</span>
+      <span class="tb-clue sm">${tbDash(tbShape(c.word.w))}</span>
+      <span class="tb-time"><b id="tb-clock" class="${rev ? '' : ''}">${rev ? '–' : Math.ceil(Math.max(0, c.endAt - Date.now()) / 1000)}</b><i class="tb-barwrap"><u id="tb-bar" style="width:${rev ? 0 : Math.max(0, c.endAt - Date.now()) / TB_LIMIT * 100}%"></u></i></span></div>
+    <div class="tb-grid"><div class="tb-cvbox"><div class="tb-cvwrap"><canvas id="tb-cv" width="1200" height="900"></canvas>${over}</div></div>
+      <aside class="tb-side"><div class="tb-card"><h3>Tipps</h3><ul id="tb-feed" class="tb-feed">${tbFeedHTML()}</ul></div>
+        <div class="tb-card"><h3>Punkte</h3><ul id="tb-score" class="tb-score">${tbScoreHTML()}</ul></div></aside></div>
+    <div class="tb-foot"><button class="tb-btn ghost sm ${TG.armEnd ? 'arm' : ''}" data-act="tbend">${TG.armEnd ? 'Wirklich auswerten?' : '🏁 Jetzt auswerten'}</button>${rev ? '' : '<button class="tb-btn ghost sm" data-act="tbskip">Runde beenden</button>'}<button class="tb-btn ghost sm" data-act="fs">⛶</button></div></div>`;
+}
+function tbFinalHTML() {
+  const rk = tbRanking(), tt = tbTitles(), nm = ids => ids.map(id => esc(TG.players[id].name)).join(' & ');
+  const slot = (p, place) => p ? `<div class="tb-pod p${place}">${profileHTML(p, place === 1 ? 96 : 76)}<b class="nm">${esc(p.name)}</b><span class="sc">${p.score} Pkt</span><div class="tb-step"><span>${place}</span></div></div>` : '<div class="tb-pod empty"></div>';
+  const best = (ids, key) => ids.length ? TG.players[ids[0]][key] : 0;
+  return `<div class="tb-final">${tbLogo()}<h2 class="tb-h2">Siegerehrung</h2>
+    <div class="tb-podium">${slot(rk[1], 2)}${slot(rk[0], 1)}${slot(rk[2], 3)}</div>
+    <div class="tb-titles"><div class="tb-title g"><small>Bester Rater</small><b>${tt.g.length ? nm(tt.g) : '–'}</b>${tt.g.length ? `<span>${best(tt.g, 'g')} Rate-Punkte</span>` : ''}</div>
+      <div class="tb-title d"><small>Bester Zeichner</small><b>${tt.d.length ? nm(tt.d) : '–'}</b>${tt.d.length ? `<span>${best(tt.d, 'd')} Mal-Punkte</span>` : ''}</div></div>
+    ${rk.length > 3 ? `<ol class="tb-rest" start="4">${rk.slice(3).map(p => `<li><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>` : ''}
+    <div class="tb-row c"><button class="tb-btn go" data-act="tbnew">Neues Spiel</button><button class="tb-btn ghost" data-act="tbhome">Zur Spielauswahl</button></div></div>`;
+}
+function tbClick(a, el) {
+  if (a === 'tbstart') { SND.unlock(); tbStart(); }
+  else if (a === 'tbnext') tbNext();
+  else if (a === 'tbskip') { if (TG && TG.phase === 'draw') tbEndRound(); }
+  else if (a === 'tbend') {
+    if (!TG) return;
+    if (!TG.armEnd) { TG.armEnd = true; tbRender(); setTimeout(() => { if (TG && TG.armEnd) { TG.armEnd = false; if (TG.phase === 'draw' || TG.phase === 'reveal') tbRender(); } }, 4000); }
+    else tbEvaluateNow();
+  }
+  else if (a === 'tbhome') tbLeave();
+  else if (a === 'tbnew') { SND.unlock(); sesStartGame('tabu'); }
+  else if (a === 'tbbots') tbAddBots();
+  else if (a === 'tpcolor') { TP.color = el.dataset.c; tpTools(); }
+  else if (a === 'tpsize') { TP.size = +el.dataset.s; tpTools(); }
+  else if (a === 'tpundo') { if (TP.strokes.length && !TP.live) { TP.strokes.pop(); tpRedraw(); send(TP.conn, { t: 'undo' }); } }
+  else if (a === 'tpclear') { if (TP.strokes.length) { TP.strokes = []; tpRedraw(); send(TP.conn, { t: 'clear' }); } }
+  else if (a === 'tpguess') tpSubmit();
+}
+
+// ====================== HANDY ======================
+const TP = { view: null, conn: null, key: '', timer: null, endLocal: 0, color: '#1a1a1a', size: 11, strokes: [], live: null, sent: 0, mine: [], round: 0, ctx: null, flushT: null };
+function tpMsg(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'welcome') { if (!TP.view) tpRender(); return; }
+  if (m.t === 'gr') {
+    if (m.ok) { try { navigator.vibrate && navigator.vibrate([40, 40, 80]); } catch {} return; }
+    TP.mine.unshift({ txt: m.txt, near: m.near }); tpMine(); return;
+  }
+  if (m.t !== 'view') return;
+  const prev = TP.view; TP.view = m;
+  if (m.left != null) TP.endLocal = Date.now() + m.left; else TP.endLocal = 0;
+  if (m.round !== TP.round) { TP.round = m.round || 0; TP.strokes = []; TP.mine = []; TP.live = null; }
+  if (m.res && (!prev || !prev.res)) { try { navigator.vibrate && navigator.vibrate(m.res.mine > 0 ? [40, 40, 60] : [150]); } catch {} }
+  tpRender();
+}
+function tpKey(v) { return v ? [v.phase, v.round, v.isDrawer ? 'D' : 'G', v.solved ? 'S' : '', v.res ? 'R' : ''].join('|') : 'none'; }
+function tpRender() {
+  document.body.className = 'tbp';
+  const v = TP.view, key = tpKey(v);
+  if (key === TP.key && v && (v.phase === 'draw')) { tpTick(); return; }
+  TP.key = key;
+  if (TP.timer) { clearInterval(TP.timer); TP.timer = null; }
+  const head = `<header class="tp-head"><div class="tp-logo"><b>TABU</b><i>ACU</i></div><span class="tp-sc">${v ? v.score : 0} Pkt</span></header>`;
+  let h = '';
+  if (!v || v.phase === 'lobby') h = `<div class="tp-card c"><h2>Du bist dabei${v ? ', ' + esc(v.me) : ''}!</h2><p>Gleich geht’s los – schau auf den Fernseher.</p></div>`;
+  else if (v.phase === 'intro') {
+    h = v.isDrawer ? `<div class="tp-card c big"><small>Du malst gleich:</small><div class="tp-word">${esc(v.word)}</div><span class="tb-chip">${esc(v.cat)}</span><p>Mal es so, dass alle es schnell erkennen. Keine Buchstaben und Zahlen!</p></div>`
+      : `<div class="tp-card c"><small>Runde ${v.round} von ${v.total}</small><h2>${esc(v.drawer)} malt!</h2><span class="tb-chip">${esc(v.cat)}</span><div class="tb-clue sm">${tbDash(v.shape)}</div><p>Gleich geht’s los – mach dich bereit zum Raten.</p></div>`;
+  } else if (v.phase === 'draw') {
+    const bar = `<div class="tp-timebar"><u id="tp-bar"></u><b id="tp-time"></b></div>`;
+    if (v.isDrawer) h = `${bar}<div class="tp-wordbar"><small>Dein Wort</small><b>${esc(v.word)}</b></div><div class="tp-cvbox"><canvas id="tp-cv" width="800" height="600"></canvas></div>
+      <div class="tp-tools"><div class="tp-colors">${TB_COLORS.map(c => `<button class="tp-col" data-act="tpcolor" data-c="${c}" style="background:${c}" aria-label="Farbe"></button>`).join('')}</div>
+      <div class="tp-row"><div class="tp-sizes">${TB_SIZES.map(s => `<button class="tp-sz" data-act="tpsize" data-s="${s}" aria-label="Pinsel"><i style="width:${s + 4}px;height:${s + 4}px"></i></button>`).join('')}</div>
+      <button class="tp-ico" data-act="tpundo">↶ Zurück</button><button class="tp-ico" data-act="tpclear">✕ Neu</button></div></div>`;
+    else if (v.solved) h = `${bar}<div class="tp-card c ok"><h2>✓ Richtig!</h2><p class="tp-pts">+${v.solved} Punkte</p><p>Schau auf den Fernseher – die anderen raten noch.</p></div>`;
+    else h = `${bar}<div class="tp-card"><div class="tp-gh"><span class="tb-chip">${esc(v.cat)}</span><span class="tp-by">${esc(v.drawer)} malt</span></div><div class="tb-clue sm">${tbDash(v.shape)}</div>
+      <div class="tp-gin"><input id="tp-in" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Was wird gemalt?"><button class="tb-btn go" data-act="tpguess">Raten</button></div>
+      <ul id="tp-mine" class="tp-mine"></ul><p class="tp-dim">Schau auf den Fernseher und tipp so oft du willst.</p></div>`;
+  } else if (v.phase === 'reveal') {
+    const r = v.res || {};
+    h = `<div class="tp-card c"><small>Gesucht war</small><div class="tp-word">${esc(v.word)}</div>
+      ${r.mine > 0 ? `<p class="tp-pts">+${r.mine} Punkte</p>` : `<p>${v.isDrawer ? 'Keiner hat’s erraten – keine Punkte.' : 'Diesmal nicht erraten – keine Punkte.'}</p>`}
+      ${r.all ? '<p class="tp-star">⭐ Alle haben’s erkannt!</p>' : ''}<p class="tp-dim">Gleich geht’s weiter.</p></div>`;
+  } else if (v.phase === 'final') {
+    const f = v.fin || {};
+    h = `<div class="tp-card c"><small>Endstand</small><h2>Platz ${f.rank}</h2><p class="tp-pts">${f.score} Punkte</p>${f.bestG ? '<p class="tp-star">🏆 Bester Rater</p>' : ''}${f.bestD ? '<p class="tp-star">🎨 Bester Zeichner</p>' : ''}
+      <ol class="tp-pod">${(f.podium || []).map(p => `<li><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol></div>`;
+  }
+  $app.innerHTML = head + `<main class="tp-main">${h}</main>`;
+  if (v && v.phase === 'draw') {
+    tpTools(); tpMine();
+    if (v.isDrawer) tpBind();
+    TP.timer = setInterval(tpTick, 250); tpTick();
+  }
+}
+function tpTick() {
+  const left = Math.max(0, TP.endLocal - Date.now()), t = document.getElementById('tp-time'), b = document.getElementById('tp-bar');
+  if (t) t.textContent = Math.ceil(left / 1000); if (b) { b.style.width = (left / TB_LIMIT * 100) + '%'; b.classList.toggle('hot', left <= 10000); }
+}
+function tpTools() {
+  document.querySelectorAll('.tp-col').forEach(b => b.classList.toggle('on', b.dataset.c === TP.color));
+  document.querySelectorAll('.tp-sz').forEach(b => b.classList.toggle('on', +b.dataset.s === TP.size));
+}
+function tpMine() {
+  const ul = document.getElementById('tp-mine'); if (!ul) return;
+  ul.innerHTML = TP.mine.slice(0, 6).map(g => `<li class="${g.near ? 'near' : ''}">${esc(g.txt)}${g.near ? ' <em>Fast!</em>' : ''}</li>`).join('');
+}
+function tpSubmit() {
+  const inp = document.getElementById('tp-in'); if (!inp) return;
+  const txt = inp.value.trim(); if (!txt) return;
+  send(TP.conn, { t: 'guess', txt }); inp.value = ''; inp.focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'tp-in') { e.preventDefault(); tpSubmit(); } });
+// ---------- Malen ----------
+function tpBind() {
+  const cv = document.getElementById('tp-cv'); if (!cv) return;
+  TP.ctx = cv.getContext('2d'); tpRedraw();
+  const pos = e => { const r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+  const can = () => TP.view && TP.view.isDrawer && TP.view.phase === 'draw' && Date.now() < TP.endLocal + 300;
+  cv.addEventListener('pointerdown', e => {
+    if (!can()) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
+    const st = { sid: Math.random().toString(36).slice(2, 8), c: TP.color, w: TP.size, pts: [pos(e)] };
+    TP.strokes.push(st); TP.live = st; TP.sent = 0; tbDrawStroke(TP.ctx, cv.width, cv.height, st, 0); tpSchedule();
+  });
+  cv.addEventListener('pointermove', e => {
+    const st = TP.live; if (!st) return; e.preventDefault();
+    const p = pos(e), l = st.pts[st.pts.length - 1]; if (Math.abs(p[0] - l[0]) + Math.abs(p[1] - l[1]) < 0.002 || st.pts.length >= 3000) return;
+    st.pts.push(p); tbDrawStroke(TP.ctx, cv.width, cv.height, st, st.pts.length - 1);
+  });
+  const up = () => { if (!TP.live) return; tpFlush(true); TP.live = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') up(); });
+  cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+}
+function tpSchedule() { if (TP.flushT) return; TP.flushT = setTimeout(() => { TP.flushT = null; tpFlush(false); if (TP.live) tpSchedule(); }, 60); }
+function tpFlush(end) {
+  const st = TP.live; if (!st) return;
+  if (TP.flushT) { clearTimeout(TP.flushT); TP.flushT = null; }
+  const fresh = st.pts.slice(TP.sent); if (!fresh.length && !end) return;
+  TP.sent = st.pts.length;
+  send(TP.conn, { t: 'seg', sid: st.sid, c: st.c, w: st.w, pts: fresh.map(q => [Math.round(q[0] * 1000) / 1000, Math.round(q[1] * 1000) / 1000]), end: !!end });
+}
+function tpRedraw() {
+  const cv = document.getElementById('tp-cv'); if (!cv) return; const ctx = cv.getContext('2d'); TP.ctx = ctx;
+  ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, cv.width, cv.height);
+  for (const st of TP.strokes) tbDrawStroke(ctx, cv.width, cv.height, st);
 }
 
 // ====================== Spieleabend: einmal einloggen, alle Spiele spielen ======================
@@ -6479,13 +7263,13 @@ function sesMsg(conn, m) {
     sesGameMsg(v, m);
   }
 }
-function sesGameMsg(v, m) { if (SES.game === 'hopper') hostMsg(v, m); else if (SES.game === 'philo') phHostMsg(v, m); else if (SES.game === 'bistro') biHostMsg(v, m); }
+function sesGameMsg(v, m) { if (SES.game === 'hopper') hostMsg(v, m); else if (SES.game === 'philo') phHostMsg(v, m); else if (SES.game === 'bistro') biHostMsg(v, m); else if (SES.game === 'tabu') tbHostMsg(v, m); }
 function sesClosed(conn) {
   const pid = conn._pid; if (!pid || sesConns.get(pid) !== conn) return;
   sesConns.delete(pid);
   const p = SES.players[pid]; if (p) p.online = false;
   const v = VC.get(pid);
-  if (v) { v.dead = true; VC.delete(pid); if (SES.game === 'hopper') hostClosed(v); else if (SES.game === 'philo') phClosed(v); else if (SES.game === 'bistro') biClosed(v); }
+  if (v) { v.dead = true; VC.delete(pid); if (SES.game === 'hopper') hostClosed(v); else if (SES.game === 'philo') phClosed(v); else if (SES.game === 'bistro') biClosed(v); else if (SES.game === 'tabu') tbClosed(v); }
   sesChanged(null); sesRoster();
 }
 // Spiel-Verbindung: sieht für das Spiel aus wie eine eigene Verbindung, läuft aber über die Login-Verbindung
@@ -6514,6 +7298,7 @@ function sesStartGame(g, opts = {}) {
     conns.clear(); hv.sel = null;
     if (opts.resume) resumeGame(opts.resume); else { store.del('hgq-host'); newGame(); }
   } else if (g === 'bistro') biNewGame();
+  else if (g === 'tabu') tbNewGame();
   else philoNewGame();
   for (const pid of SES.order) if (sesConns.has(pid)) sesAttach(pid, true);
 }
@@ -6586,7 +7371,7 @@ function spMsg(m) {
   if (!m || typeof m !== 'object') return;
   if (m.g) { // Nachricht eines Spiels
     if (m.g !== SP.game || m.gid !== SP.gid) return;
-    if (m.g === 'hopper') playerMsg(m); else if (m.g === 'philo') ppMsg(m); else if (m.g === 'bistro') bpMsg(m);
+    if (m.g === 'hopper') playerMsg(m); else if (m.g === 'philo') ppMsg(m); else if (m.g === 'bistro') bpMsg(m); else if (m.g === 'tabu') tpMsg(m);
     return;
   }
   if (m.t === 'hi') {
@@ -6616,6 +7401,7 @@ function spSwitch(game, gid) {
   SP.game = game || null; SP.gid = gid || null;
   if (game !== 'hopper') { P.screen = 'idle'; P.round = null; P.pending = null; }
   if (game !== 'philo') { PP.screen = 'idle'; PP.q = null; PP.pending = null; }
+  if (game !== 'tabu') { TP.view = null; TP.key = ''; TP.strokes = []; TP.mine = []; TP.live = null; if (TP.timer) { clearInterval(TP.timer); TP.timer = null; } }
   if (fxTimer) { clearTimeout(fxTimer); fxTimer = null; } $fx.innerHTML = ''; $fx.className = '';
   if (game === 'hopper') {
     Object.assign(P, { round: null, picks: [], pending: null, ack: null, result: null, final: null, progress: null, lastCallEnd: null, timedOut: false, chat: [], count: 0, beeped: -1 });
@@ -6628,6 +7414,10 @@ function spSwitch(game, gid) {
     PP.pid = SP.pid; PP.name = SP.name; PP.conn = spVConn(); PP.screen = 'wait';
     if (stageRef) { stageRef.stop(); stageRef = null; }
     ppRender(); PSND.clink();
+  } else if (game === 'tabu') {
+    if (stageRef) { stageRef.stop(); stageRef = null; }
+    if (TP.timer) { clearInterval(TP.timer); TP.timer = null; }
+    Object.assign(TP, { view: null, key: '', strokes: [], mine: [], live: null, round: 0, conn: spVConn() }); tpRender();
   } else if (game === 'bistro') {
     if (stageRef) { stageRef.stop(); stageRef = null; }
     if (BP.timer) { clearInterval(BP.timer); BP.timer = null; }
